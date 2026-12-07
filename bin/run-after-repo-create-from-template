@@ -14,10 +14,10 @@ classified = underscored.classify
 puts 'Renaming class names, image names, etc based on the name of the repo. Please wait...'
 system 'find . -type f -not -path "./tmp/*" -not -path "./.git/*" ' \
         '-exec sed -i ' \
-        "-e 's/paqueteria_martinez_memphis/#{underscored}/g' " \
-        "-e 's/paqueteria-martinez-memphis/#{dasherized}/g' " \
-        "-e 's/PAQUETERIA_MARTINEZ_MEMPHIS/#{env_vared}/g' " \
-        "-e 's/PaqueteriaMartinezMemphis/#{classified}/g' " \
+        "-e 's/enviort_suite/#{underscored}/g' " \
+        "-e 's/enviort-suite/#{dasherized}/g' " \
+        "-e 's/ENVIORT_SUITE/#{env_vared}/g' " \
+        "-e 's/EnviortSuite/#{classified}/g' " \
        '{} \;'
 
 system 'EDITOR="noop" rails credentials:edit'

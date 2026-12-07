@@ -15,7 +15,7 @@ services:
     #   Connect to the database: PGPASSWORD=database_password psql -h 127.0.0.1 -p 5433 -U database_user -d database_name
     # Para conectarse a cloud sql user esto 127.0.0.1, 5433, postgres, password de postgres en cloud sql
     image: gcr.io/cloudsql-docker/gce-proxy:1.23.0-alpine
-    command: /cloud_sql_proxy -instances=paqueteria-martinez-memphis:us-central1:postgres-instance=tcp:0.0.0.0:5432
+    command: /cloud_sql_proxy -instances=enviort-suite:us-central1:postgres-instance=tcp:0.0.0.0:5432
     ports:
       # We'll bind the host port to localhost (127.0.0.1):
       - 127.0.0.1:5433:5432
@@ -36,7 +36,7 @@ services:
       - ./bin/dumpdb:/usr/local/bin/dumpdb:ro
       - ./bin/restoredb:/usr/local/bin/restoredb:ro
     ports:
-      - published: ${PAQUETERIA_MARTINEZ_MEMPHIS_PG_PORT:-5432}
+      - published: ${ENVIORT_SUITE_PG_PORT:-5432}
         target: 5432
     environment:
       POSTGRES_USER: ${USER:-you}
@@ -52,7 +52,7 @@ services:
   chrome:
     image: icalialabs/chromium:93.0.4577.82
     ports:
-      - published: ${PAQUETERIA_MARTINEZ_MEMPHIS_CHROME_WEB_PORT:-9222}
+      - published: ${ENVIORT_SUITE_CHROME_WEB_PORT:-9222}
         target: 9222
     # Mount application source code to support file uploading
     # (otherwise Chrome won't be able to find files).
@@ -60,7 +60,7 @@ services:
     volumes:
       - type: bind
         source: .
-        target: /workspaces/paqueteria-martinez-memphis
+        target: /workspaces/enviort-suite
     environment:
       PORT: 9222
       # Set connection timeout to avoid timeout exception during debugging
@@ -81,11 +81,11 @@ services:
       args:
         DEVELOPER_UID: ${UID:-1000}
         DEVELOPER_USERNAME: ${USER:-you}
-    image: paqueteria-martinez-memphis/paqueteria-martinez-memphis${TESTING_IMAGE_TAG:-:testing}
+    image: enviort-suite/enviort-suite${TESTING_IMAGE_TAG:-:testing}
 
     volumes:
       # Mount the app code into the app containers:
-      - .:/workspaces/paqueteria-martinez-memphis
+      - .:/workspaces/enviort-suite
 
     # Keep the stdin open, so we can attach to our app container's process
     # and do things such as byebug, etc:
@@ -101,7 +101,7 @@ services:
     security_opt:
       - seccomp:unconfined
 
-    entrypoint: /workspaces/paqueteria-martinez-memphis/bin/dev-entrypoint
+    entrypoint: /workspaces/enviort-suite/bin/dev-entrypoint
 
     # Link to our postgres and redis services, so they can be visible from our
     # app service containers:
@@ -123,9 +123,9 @@ services:
       # Tells the test suite to use the "chrome" service instead of a local
       # chrome install:
       CHROME_URL: http://chrome:9222
-      CHROME_PUBLIC_URL: ${PAQUETERIA_MARTINEZ_MEMPHIS_CHROME_PUBLIC_URL:-http://localhost:9222}
+      CHROME_PUBLIC_URL: ${ENVIORT_SUITE_CHROME_PUBLIC_URL:-http://localhost:9222}
       DATABASE_URL: postgres://postgres:5432/?encoding=unicode
-      GOOGLE_CLOUD_PROJECT: paqueteria-martinez-memphis
+      GOOGLE_CLOUD_PROJECT: enviort-suite
 
     # profiles:
     #   - ci
@@ -139,11 +139,11 @@ services:
       target: development
 
     volumes:
-      - .:/workspaces/paqueteria-martinez-memphis
+      - .:/workspaces/enviort-suite
       - vscode-extensions:/home/${USER:-you}/.vscode-server/extensions
       - vscode-insiders-extensions:/home/${USER:-you}/.vscode-server-insiders/extensions
 
-    image: paqueteria-martinez-memphis/paqueteria-martinez-memphis:development
+    image: enviort-suite/enviort-suite:development
 
     # The command we want to execute by default when running the container
     command: /bin/sh -c "while sleep 1000; do :; done"
@@ -163,14 +163,14 @@ services:
       <<: *app-build
       target: release
     ports:
-      - published: ${PAQUETERIA_MARTINEZ_MEMPHIS_WEB_PORT:-3000}
+      - published: ${ENVIORT_SUITE_WEB_PORT:-3000}
         target: 3000
 
     depends_on:
       - postgres
     environment:
       <<: *app-env
-      DATABASE_URL: postgres://${USER:-you}@postgres:5432/paqueteria_martinez_memphis_development?encoding=unicode
+      DATABASE_URL: postgres://${USER:-you}@postgres:5432/enviort_suite_development?encoding=unicode
 
     # profiles:
     #   - staging

@@ -17,25 +17,25 @@ jobs:
     uses: ./.github/workflows/test-app.yml
     secrets: inherit
 
-  build-app:
-    name: Build App
-    uses: ./.github/workflows/build-app.yml
-    needs:
-      - test-app
-    secrets: inherit
+  # build-app:
+  #   name: Build App
+  #   uses: ./.github/workflows/build-app.yml
+  #   needs:
+  #     - test-app
+  #   secrets: inherit
 
-  deploy-app:
-    name: Deploy App
-    uses: ./.github/workflows/deploy-app.yml
-    needs:
-      - build-app
-    with:
-      environment: staging
-      deploy-name: staging
-      app-domain: https://pq-mtz-memphis-staging-qqt4u6zjna-uc.a.run.app
-      cloud-sql-instance: paqueteria-martinez-memphis:us-central1:postgres-instance
-      cloud-sql-username-secret: db-username:latest
-      cloud-sql-password-secret: db-password:latest
-      cloud-run-service-suffix: ${{ needs.build-app.outputs.git-commit-short-sha }}
-      cloud-run-container-image: us-central1-docker.pkg.dev/paqueteria-martinez-memphis/paqueteria-martinez-memphis/paqueteria-martinez-memphis@${{ needs.build-app.outputs.container-image-digest }}
-    secrets: inherit
+  # deploy-app:
+  #   name: Deploy App
+  #   uses: ./.github/workflows/deploy-app.yml
+  #   needs:
+  #     - build-app
+  #   with:
+  #     environment: staging
+  #     deploy-name: staging
+  #     app-domain: https://pq-mtz-memphis-staging-qqt4u6zjna-uc.a.run.app
+  #     cloud-sql-instance: paqueteria-martinez-memphis:us-central1:postgres-instance
+  #     cloud-sql-username-secret: db-username:latest
+  #     cloud-sql-password-secret: db-password:latest
+  #     cloud-run-service-suffix: ${{ needs.build-app.outputs.git-commit-short-sha }}
+  #     cloud-run-container-image: us-central1-docker.pkg.dev/paqueteria-martinez-memphis/paqueteria-martinez-memphis/paqueteria-martinez-memphis@${{ needs.build-app.outputs.container-image-digest }}
+  #   secrets: inherit
