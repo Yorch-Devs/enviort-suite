@@ -1,0 +1,9 @@
+<%= render 'shared/pages/markup', { nav_title: 'Nuevo destino' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: recipients_path, title: 'Nuevo destino' } %>
+    <%= render 'shared/pages/page_title', { title: 'Nuevo destino', description: 'Ingresa los datos del nuevo destino' } %>
+    <section class="section-container">
+      <%= render "form", recipient: @recipient %>
+    </section>
+  </section>
+<% end %>

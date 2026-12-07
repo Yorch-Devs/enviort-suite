@@ -1,0 +1,46 @@
+<div id="recipient-search-results">
+  <% if recipients.present? %>
+    <div class="inline-block w-full align-middle">
+      <table class="relative w-full divide-y divide-emerald-400">
+        <thead>
+          <tr>
+            <th scope="col" class="table-title">Nombre</th>
+            <th scope="col" class="table-title">Teléfono</th>
+            <th scope="col" class="table-title">Código Postal</th>
+            <th scope="col" class="table-title"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recipients.each do |recipient| %>
+            <tr class="table-row">
+              <td class="table-text">
+                <div>
+                  <%=
+                    button_to recipient_shipment_path(@shipment),
+                    params: { shipments_forms_add_recipient: { recipient_id: recipient.id } },
+                    method: :patch,
+                    class: 'app-link text-xs underline text-emerald-500 hover:text-emerald-700' do %>
+                    <%= recipient.name %>
+                  <% end %>
+                </div>
+              </td>
+              <td class="table-text text-emerald-600">
+                <%= recipient.phone %>
+              </td>
+              <td class="table-text text-emerald-600">
+                <%= recipient.zip_code %>
+              </td>
+              <td class="table-text text-blue-600">
+                <div>
+                  <%= link_to recipient_edit_shipment_path(@shipment, recipient_id: recipient.id), data: { turbo_frame: 'recipient-frame' }  do %>
+                    <span>Editar</span>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

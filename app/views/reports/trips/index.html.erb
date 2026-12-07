@@ -1,0 +1,60 @@
+<%= render 'shared/pages/markup', { nav_title: 'Reporte de viajes' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: reports_path, title: 'Reporte de viajes' } %>
+    <%= render 'shared/pages/page_title', { title: 'Reporte de viajes', description: 'Información financiera de los viajes' } %>
+
+    <section class="flex flex-col gap-5">
+      <div id="shipments-by-month-table">
+        <% if @trips.any? %>
+          <div class="section-container">
+            <section class="overflow-x-auto">
+              <div class="inline-block w-full align-middle">
+                <table class="relative w-full divide-y divide-gray-200">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="table-title">Fecha del viaje</th>
+                      <th scope="col" class="table-title">Envios registrados</th>
+                      <th scope="col" class="table-title">Paquetes registrados</th>
+                      <th scope="col" class="table-title">Total vendido</th>
+                      <th scope="col" class="table-title">Total pagado</th>
+                      <th scope="col" class="table-title">Total de gastos</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200">
+                    <% @trips.each do |trip| %>
+                      <tr
+                        onclick="window.location='<%= reports_trip_path(trip) %>'"
+                        class="table-row-link"
+                      >
+                        <td class="table-text">
+                          <%= trip.date_readable %>
+                        </td>
+                        <td class="table-text">
+                          <%= trip.shipments_registered.count %>
+                        </td>
+                        <td class="table-text">
+                          <%= trip.packages_registered.count %>
+                        </td>
+                        <td class="table-text">
+                          <%= currency_readable(trip.revenue_registered) %>
+                        </td>
+                        <td class="table-text">
+                          <%= currency_readable(trip.total_paid_registered) %>
+                        </td>
+                        <td class="table-text">
+                          <%= currency_readable(trip.expenses_registered) %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        <% else %>
+          <div class="text-xs sm:text-sm text-gray-400">Sin envíos registrados aún</div>
+        <% end %>
+      </div>
+    </section>
+  </section>
+<% end %>

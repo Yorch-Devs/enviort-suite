@@ -1,0 +1,29 @@
+<tr id="package-<%= package.id %>">
+  <td class="table-text text-black">
+    <%= package.shipment_number %>
+  </td>
+  <td class="table-text text-black">
+    <%= package.name %>
+  </td>
+  <td class="table-text text-black">
+    <%= form_with url: status_packages_statuses_path(package_id: package.id), data: { controller: 'packages-status' }, method: :patch do |form| %>
+      <%=
+        form.select :status,
+        package_all_statuses.map { |s| [humanize_package_status(s), s] },
+        { selected: package.status },
+        data: { action: "change->packages-status#submit" },
+        class: "#{package_select_status_color(package.status)} pr-10"
+      %>
+    <% end %>
+  </td>
+  <td class="table-text text-black">
+    <%= package.tracking_number %>
+  </td>
+  <td class="table-text">
+    <div>
+      <span class="text-xs uppercase px-4 py-1 rounded-full <%= package_carrier_color(package.carrier) %>">
+        <%= package.carrier %>
+      </span>
+    </div>
+  </td>
+</tr>

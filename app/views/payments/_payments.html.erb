@@ -1,0 +1,9 @@
+<section id="payments-table" class="flex flex-col w-full gap-1">
+  <% if payments.any? %>
+    <% payments.each do |payment| %>
+      <%= render 'payments/payment', { payment: } %>
+    <% end %>
+  <% else %>
+    <p class="text-gray-400 text-sm">No hay pagos registrados.</p>
+  <% end %>
+</section>

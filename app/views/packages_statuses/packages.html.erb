@@ -1,0 +1,29 @@
+<%= render 'shared/pages/markup', { nav_title: 'Estatus de paquetes del viaje' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: packages_statuses_path, title: 'Estatus de paquetes del viaje' } %>
+    <%= render 'shared/pages/page_title', { title: 'Estatus de paquetes del viaje', description: 'Estado de cada uno de los paquetes del viaje' } %>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">No. envio:</th>
+                <th scope="col" class="table-title">Nombre:</th>
+                <th scope="col" class="table-title">Estatus</th>
+                <th scope="col" class="table-title">Guia de rastreo</th>
+                <th scope="col" class="table-title">Servicio de Paqueteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @packages.each do |package| %>
+                <%= render 'packages_statuses/package', { package: } %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

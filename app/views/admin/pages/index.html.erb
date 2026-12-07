@@ -1,0 +1,70 @@
+<%= render 'shared/pages/markup', { nav_title: 'Configuración' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Configuración', description: 'Ajustes generales de la plataforma' } %>
+    </div>
+
+    <div class="flex items-center w-full justify-end gap-2">
+      <span class="text-xs font-light text-gray-500">Estatus del sistema</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset <%= tenant_system_status_classes(tenant_system.status) %>">
+        <span class="size-1.5 rounded-full bg-current"></span>
+        <%= tenant_system.status_formatted %>
+      </span>
+    </div>
+
+    <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="section-container gap-5">
+        <div class="w-10 h-10 flex items-center justify-center bg-emerald-600 rounded-full">
+          <i class="fa-solid fa-sliders text-xl text-white"></i>
+        </div>
+
+        <div class="font-medium text-2xl">Ajustes</div>
+
+        <div class="text-gray-500 font-light">
+          Ajustes generales del sistema
+        </div>
+
+        <%= link_to 'Ir', admin_tenant_system_path(tenant_system), class: 'btn-success text-base' %>
+      </div>
+
+      <div class="section-container gap-5">
+        <div class="w-10 h-10 flex items-center justify-center bg-blue-600 rounded-full">
+          <i class="fa-solid fa-file-invoice-dollar text-xl text-white"></i>
+        </div>
+
+        <div class="font-medium text-2xl">Facturación</div>
+
+        <div class="text-gray-500 font-light">
+          <span>Facturación del sistema</span>
+          <% if tenant_system.payment_pending? %>
+            <span class="ml-auto inline-flex items-center gap-1.5 rounded-full bg-amber-600/15 px-2 py-0.5 text-[10px] font-medium text-amber-600 ring-1 ring-inset ring-amber-600/30">
+              <span class="relative flex size-1.5">
+                <span class="absolute inline-flex size-full rounded-full bg-amber-600 opacity-75 motion-safe:animate-ping"></span>
+                <span class="relative inline-flex size-1.5 rounded-full bg-amber-600"></span>
+              </span>
+              Por pagar
+            </span>
+          <% end %>
+        </div>
+
+        <%= link_to 'Ir', admin_billing_path, class: 'btn-primary text-base' %>
+      </div>
+
+      <% if tenant_system.accessible? %>
+        <div class="section-container gap-5">
+          <div class="w-10 h-10 flex items-center justify-center bg-indigo-600 rounded-full">
+            <i class="fa-solid fa-users-gear text-xl text-white"></i>
+          </div>
+
+          <div class="font-medium text-2xl">Usuarios</div>
+
+          <div class="text-gray-500 font-light">
+            Gestión de usuarios
+          </div>
+
+          <%= link_to 'Ir', admin_users_path, class: 'btn-indigo text-base' %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

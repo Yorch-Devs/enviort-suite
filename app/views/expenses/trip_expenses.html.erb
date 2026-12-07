@@ -1,0 +1,40 @@
+<%= turbo_frame_tag 'expense-frame' %>
+
+<%= render 'shared/pages/markup', { nav_title: 'Gastos del viaje' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: expenses_path, title: 'Gastos del viaje' } %>
+    <%= render 'shared/pages/page_title', { title: 'Gastos del viaje', description: 'Lista de gastos registrados en este viaje' } %>
+
+    <section class="section-container">
+      <%=
+        render 'expenses/form',
+        {
+          model: @create_expense_form,
+          url: trip_expenses_path(@trip),
+          method: :post,
+          id: 'new-expense-form',
+        }
+      %>
+    </section>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Concepto</th>
+                <th scope="col" class="table-title">Cantidad (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="expenses" class="bg-white">
+              <% @expenses.each do |expense| %>
+                <%= render 'expenses/expense', { expense: } %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section
+<% end %>

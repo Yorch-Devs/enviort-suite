@@ -1,0 +1,46 @@
+<%= render 'shared/pages/markup', { nav_title: 'Ventas por usuario' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: reports_path, title: 'Ventas por usuario' } %>
+    <%= render 'shared/pages/page_title', { title: 'Ventas por usuario', description: 'Listado de usuarios con ventas del dia de hoy' } %>
+
+    <div class="flex items-center justify-end mt-5">
+      <%= form_with url: reports_user_sales_path, method: :get do |f| %>
+        <%= f.date_field :date, value: params[:date] || Date.current, class: 'input-style', onchange: 'this.form.requestSubmit()' %>
+      <% end %>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Nombre</th>
+                <th scope="col" class="table-title">Envios Registrados</th>
+                <th scope="col" class="table-title">Total a entregar</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @users.each do |user| %>
+                <tr
+                  onclick="window.location='<%= reports_user_sale_path(user, date: @report_date) %>'"
+                  class="table-row-link "
+                >
+                  <td class="table-text">
+                    <%= user.name %>
+                  </td>
+                  <td class="table-text">
+                    <%= @shipments_grouped[user.id] || 0 %>
+                  </td>
+                  <td class="table-text">
+                    <%= currency_readable(@payments_grouped[user.id]) %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

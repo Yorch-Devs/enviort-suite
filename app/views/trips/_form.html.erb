@@ -1,0 +1,11 @@
+<%= form_with(model: trip, class: "flex flex-col w-full gap-5") do |form| %>
+  <div>
+    <%= form.label :date, 'Fecha del viaje:', class: 'label-style required' %>
+    <%= form.date_field :date, class: "input-style" %>
+    <%= render 'shared/forms/error_field', { object: trip, attribute: :date } %>
+  </div>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: "btn-success" %>
+  </div>
+<% end %>

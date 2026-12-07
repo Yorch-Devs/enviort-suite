@@ -1,0 +1,49 @@
+<%= render 'shared/pages/markup', { nav_title: 'Actualizar guia de rastreo' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: packages_shipping_labels_path(trip_id: @trip.id), title: 'Actualizar guia de rastreo' } %>
+    <%= render 'shared/pages/page_title', { title: 'Actualizar guia de rastreo', description: 'Ingresa los datos de la guia de rastreo' } %>
+    <% if @package.shipping_label.attached? %>
+      <div class="flex items-center justify-end gap-2 whitespace-nowrap text-sm w-full">
+        <span class="whitespace-nowra font-light">Link del archivo de la guia:</span>
+        <div class="flex">
+          <%= link_to url_for(@package.shipping_label), target: "_blank" do %>
+            <span class="app-link">Abrir archivo</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <section class="section-container">
+      <%= form_with(model: @attach_shipping_label_form, url: attach_shipping_labels_path(trip_id: @trip.id, package_id: @package.id), class: "flex flex-col w-full gap-2", method: :patch) do |form| %>
+        <section class="flex flex-col sm:flex-row sm:items-start gap-2">
+          <div class="w-full">
+            <%= form.label :tracking_number, 'Guia de rastreo:', class: 'label-style required' %>
+            <%= form.text_field :tracking_number, class: 'input-style' %>
+            <%= render 'shared/forms/error_field', { object: @attach_shipping_label_form, attribute: :tracking_number } %>
+          </div>
+
+          <div class="w-full">
+            <%= form.label :carrier, 'Servicio de Paqueteria:', class: 'label-style' %>
+            <%= form.select(:carrier, available_carriers.map { |option| [option, option] }, { include_blank: true }, { class: 'input-style' }) %>
+            <%= render 'shared/forms/error_field', { object: @attach_shipping_label_form, attribute: :carrier } %>
+          </div>
+        </section>
+
+
+        <div>
+          <%= form.label :file, 'Archivo de la guia de rastreo:', class: 'label-style' %>
+          <%= form.file_field :file, class: 'input-style' %>
+          <%= render 'shared/forms/error_field', { object: @attach_shipping_label_form, attribute: :file } %>
+          <div class="flex flex-col w-full mt-2">
+            <span class="text-gray-500 font-light text-sm">- Solo archivos PDF</span>
+            <span class="text-gray-500 font-light text-sm">- Archivos no mayores a 25 MB</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <%= form.submit 'Actualizar', class: 'btn-success' %>
+        </div>
+      <% end %>
+    </section>
+  </section>
+<% end %>

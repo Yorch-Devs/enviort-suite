@@ -1,0 +1,83 @@
+<%= render 'shared/pages/markup', { nav_title: 'Detalles del envio' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: "Envio No. #{@shipment.shipment_number_readable}", description: '' } %>
+    </div>
+    <section class="section-container gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="<%= package_status_style(@package.status) %> px-4 py-1.5 text-sm rounded-full font-semibold">
+          <%= @package.readable_status %>
+        </span>
+        <span class="bg-blue-700 text-xs text-white rounded-full px-3 py-1">
+          Envío M<%= @shipment.shipment_number_readable %>
+        </span>
+      </div>
+
+      <div class="flex items-center w-full gap-2 mt-2">
+        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-box text-blue-700 text-lg"></i>
+        </div>
+        <div>
+          <p class="font-semibold text-xl"><%= @package.name %></p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1 mt-1">
+        <p class="flex items-center gap-1">
+          <span class="text-gray-400 font-light text-sm">Viaje:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @shipment.trip_readable %></span>
+        </p>
+        <p class="flex items-center gap-1">
+          <span class="text-gray-400 font-light text-sm">Guia:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @package.tracking_number.presence || '--' %></span>
+        </p>
+        <p class="flex items-center gap-1">
+          <span class="text-gray-400 font-light text-sm">Transporte:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @package.carrier.presence || '--' %></span>
+        </p>
+        <p class="flex items-center gap-1">
+          <span class="text-gray-400 font-light text-sm">Precio:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= currency_readable(@package.total_price) %></span>
+        </p>
+        <p class="flex flex-col w-full gap-1">
+          <span class="text-gray-400 font-light text-sm">Declaración:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @package.declaration_readable %></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section-container gap-2">
+      <h3 class="font-semibold">Cliente</h3>
+      <div class="flex flex-col gap-1">
+        <p class="flex flex-col gap-1">
+          <span class="text-gray-400 font-light text-sm">Nombre:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @shipment.customer_name %></span>
+        </p>
+        <p class="flex flex-col gap-1">
+          <span class="text-gray-400 font-light text-sm">Teléfono:</span>
+          <span class="text-blue-600 text-sm font-semibold">
+            +<%= @shipment.customer_phone_code %> <%= @shipment.customer_phone %>
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section-container gap-2">
+      <h3 class="font-semibold">Destino</h3>
+      <div class="flex flex-col gap-1">
+        <p class="flex flex-col gap-1">
+          <span class="text-gray-400 font-light text-sm">Nombre:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @shipment.recipient_name %></span>
+        </p>
+        <p class="flex flex-col gap-1">
+          <span class="text-gray-400 font-light text-sm">Teléfono:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @shipment.recipient_phone %></span>
+        </p>
+        <p class="flex flex-col gap-1">
+          <span class="text-gray-400 font-light text-sm">Dirección:</span>
+          <span class="text-blue-600 text-sm font-semibold"><%= @shipment.recipient_address %></span>
+        </p>
+      </div>
+    </section>
+  </section>
+<% end %>

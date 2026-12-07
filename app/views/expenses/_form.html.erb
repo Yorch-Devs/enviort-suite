@@ -1,0 +1,19 @@
+<%= form_with(model:, url:, method:, class: "flex flex-col w-full gap-2", id:) do |form| %>
+  <section class="flex flex-col sm:flex-row w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.label :title, 'Concepto:', class: 'label-style required' %>
+      <%= form.text_field :title, class: 'input-style', placeholder: 'Concepto' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :title } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :amount, 'Cantidad (USD):', class: 'label-style required' %>
+      <%= form.text_field :amount, class: 'input-style', placeholder: 'Cantidad' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :amount } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: "btn-success" %>
+  </div>
+<% end %>

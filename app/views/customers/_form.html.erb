@@ -1,0 +1,37 @@
+<%= form_with(model: customer, class: "flex flex-col w-full gap-2") do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-start gap-2">
+    <div class="w-full">
+      <%= form.label :name, 'Nombre:', class: 'label-style required' %>
+      <%= form.text_field :name, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: customer, attribute: :name } %>
+    </div>
+
+    <div class="w-full">
+      <%= form.label :phone_code, 'Lada:', class: 'label-style required' %>
+      <%= form.select :phone_code, customer_phone_codes_options, { include_blank: true }, class: "input-style" %>
+      <%= render 'shared/forms/error_field', { object: customer, attribute: :phone_code } %>
+    </div>
+
+    <div class="w-full">
+      <%= form.label :phone, 'Teléfono:', class: 'label-style required' %>
+      <%= form.text_field :phone, maxLength: 10, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: customer, attribute: :phone } %>
+    </div>
+  </section>
+
+  <div class="w-full">
+    <%= form.label :address, 'Dirección:', class: 'label-style' %>
+    <%= form.text_field :address, class: 'input-style' %>
+    <%= render 'shared/forms/error_field', { object: customer, attribute: :address } %>
+  </div>
+
+  <div class="w-full">
+    <%= form.label :notes, 'Notas:', class: 'label-style' %>
+    <%= form.text_field :notes, class: 'input-style' %>
+    <%= render 'shared/forms/error_field', { object: customer, attribute: :notes } %>
+  </div>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: 'btn-success' %>
+  </div>
+<% end %>

@@ -1,0 +1,17 @@
+<%= form_with(model: search_customer_form, url: customer_search_shipment_path(@shipment), method: :post, class: "flex flex-col w-full gap-2", id: 'customer-search-form') do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-start w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.text_field :name, class: 'input-style', placeholder: 'Nombre' %>
+      <%= render 'shared/forms/error_field', { object: search_customer_form, attribute: :name } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.text_field :phone, maxLength: 10, class: 'input-style', placeholder: 'Teléfono' %>
+      <%= render 'shared/forms/error_field', { object: search_customer_form, attribute: :phone } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Buscar', class: 'btn-success text-xs' %>
+  </div>
+<% end %>

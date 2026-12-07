@@ -1,0 +1,7 @@
+<%= turbo_frame_tag 'customer-frame' do %>
+  <section class="w-full flex flex-col h-full">
+    <%= render 'shared/modals/index', { title: 'Editar cliente', description: 'Ingresa la nueva información del cliente' } do %>
+      <%= render 'shipments/forms/edit_customer', { update_customer_form: @update_customer_form } %>
+    <% end %>
+  </section>
+<% end %>

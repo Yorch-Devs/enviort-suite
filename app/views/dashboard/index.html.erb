@@ -1,0 +1,131 @@
+<%= render 'shared/pages/markup', { nav_title: 'Dashboard' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%=
+        render 'shared/pages/page_title',
+        {
+          title: "Hola, #{current_user.name} 👋",
+          description: 'Este es un resumen general de la operación.'
+        }
+      %>
+    </div>
+
+    <section class="text-sm text-gray-400 flex items-center justify-end w-full font-light">Información registrada en los últimos 30 dias</section>
+
+    <section class="w-full gap-5 mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="section-container gap-2">
+        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-200">
+          <i class="text-sm fa-solid fa-truck-plane"></i>
+        </div>
+        <span class="font-semibold text-3xl"><%= @data[:trips].count %></span>
+        <p class="text-gray-400">Viajes activos</p>
+      </div>
+      <div class="section-container gap-2">
+        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-green-200">
+          <i class="text-sm fa-solid fa-dolly"></i>
+        </div>
+        <span class="font-semibold text-3xl"><%= @data[:shipments].count %></span>
+        <p class="text-gray-400">Envios registrados</p>
+      </div>
+      <div class="section-container gap-2">
+        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-200">
+          <i class="text-sm fa-solid fa-users"></i>
+        </div>
+        <span class="font-semibold text-3xl"><%= @data[:customers].count %></span>
+        <p class="text-gray-400">Clientes registrados</p>
+      </div>
+      <div class="section-container gap-2">
+        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-purple-200">
+          <i class="text-sm fa-solid fa-boxes-packing"></i>
+        </div>
+        <span class="font-semibold text-3xl"><%= @data[:products].count %></span>
+        <p class="text-gray-400">Nuevos productos</p>
+      </div>
+    </section>
+
+    <section class="my-10 w-full">
+      <h1 class="text-xl font-bold text-gray-900">Accesos rápidos</h1>
+      <p class="text-sm text-gray-500 mt-1">
+        Selecciona una tarjeta para ir directo a esa sección
+      </p>
+    </section>
+
+    <section class="w-full gap-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="w-full">
+        <%= link_to trips_path, class: 'section-container gap-2 w-full duration-300 hover:scale-105' do %>
+          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-200">
+            <i class="text-sm fa-solid fa-truck-plane"></i>
+          </div>
+          <p class="font-semibold mt-2">Viajes</p>
+          <span class="font-light text-gray-400">Ver viajes programados en curso</span>
+        <% end %>
+      </div>
+      <div class="w-full">
+        <%= link_to shipments_path, class: 'section-container gap-2 w-full duration-300 hover:scale-105' do %>
+          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-200">
+            <i class="text-sm fa-solid fa-dolly"></i>
+          </div>
+          <p class="font-semibold mt-2">Envios</p>
+          <span class="font-light text-gray-400">Registrar un nuevo envio</span>
+        <% end %>
+      </div>
+      <div class="w-full">
+        <%= link_to customers_path, class: 'section-container gap-2 w-full duration-300 hover:scale-105' do %>
+          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-200">
+            <i class="text-sm fa-solid fa-users"></i>
+          </div>
+          <p class="font-semibold mt-2">Clientes</p>
+          <span class="font-light text-gray-400">Dar de alta un nuevo cliente</span>
+        <% end %>
+      </div>
+      <div class="w-full">
+        <%= link_to products_path, class: 'section-container gap-2 w-full duration-300 hover:scale-105' do %>
+          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-200">
+            <i class="text-sm fa-solid fa-boxes-packing"></i>
+          </div>
+          <p class="font-semibold mt-2">Productos</p>
+          <span class="font-light text-gray-400">Agregar un nuevo producto</span>
+        <% end %>
+      </div>
+    </section>
+
+    <% if @data[:shipments].present? %>
+      <section class="w-full mt-10">
+        <div class="section-container">
+          <section class="overflow-auto max-h-80">
+            <div class="inline-block w-full align-middle">
+              <table class="relative w-full divide-y divide-gray-300">
+                <thead>
+                  <tr>
+                    <th scope="col" class="table-title">No. de envio</th>
+                    <th scope="col" class="table-title">Creado por:</th>
+                    <th scope="col" class="table-title">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white">
+                  <% @data[:shipments].each do |shipment| %>
+                    <tr class="table-row">
+                      <td class="table-text">
+                        <%= shipment.shipment_number_readable %>
+                      </td>
+                      <td class="table-text">
+                        <%= shipment.user_name %>
+                      </td>
+                      <td class="table-text">
+                        <div>
+                          <span class="<%= shipment_status_style(shipment.status) %>">
+                            <%= shipment.status_readable %>
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    <% end %>
+  </section>
+<% end %>

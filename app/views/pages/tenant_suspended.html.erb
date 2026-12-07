@@ -1,0 +1,62 @@
+<%= render 'shared/pages/markup', { nav_title: 'Sistema suspendido' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%=
+        render 'shared/pages/page_title',
+        {
+          title: 'Sistema suspendido',
+          description: 'El sistema se encuentra suspendido temporalmente.'
+        }
+      %>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl bg-white rounded-lg shadow px-6 sm:px-10 py-12">
+      <div class="flex flex-col items-center text-center gap-6">
+        <div class="flex size-24 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+          <i class="fa-solid fa-circle-pause text-5xl"></i>
+        </div>
+
+        <% if owner_or_system? %>
+          <div class="flex flex-col gap-2">
+            <h2 class="text-2xl font-semibold tracking-tight">
+              Tu sistema está suspendido
+            </h2>
+            <p class="text-sm text-gray-400 font-light">
+              Tienes una factura pendiente de pago. Regulariza tu cuenta para reactivar el servicio y que tu equipo pueda volver a trabajar.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <%= link_to admin_billing_path, class: 'btn-primary' do %>
+              <i class="fa-solid fa-file-invoice-dollar"></i> Ir a facturación
+            <% end %>
+
+            <% if current_user.system? %>
+              <%= link_to admin_path, class: 'btn-success' do %>
+                <i class="fa-solid fa-sliders"></i> Estatus del sistema
+              <% end %>
+            <% end %>
+          </div>
+
+          <p class="text-xs font-light text-gray-400">
+            Si ya realizaste el pago, el sistema se reactivará en unos minutos.
+          </p>
+        <% else %>
+          <div class="flex flex-col gap-2">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-sidebarTextColor">
+              Sistema no disponible por el momento
+            </h2>
+            <p class="text-base text-gray-500">
+              El acceso está suspendido temporalmente. Comunícate con el dueño de la cuenta para que pueda reactivarlo.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm text-gray-600">
+            <i class="fa-solid fa-circle-info"></i>
+            Tu información está segura y no se ha perdido nada.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>

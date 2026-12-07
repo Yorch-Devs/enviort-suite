@@ -1,0 +1,38 @@
+<%= form_with(model: add_customer_form, url: customer_shipment_path(@shipment), method: :patch, class: "flex flex-col w-full gap-2", id: 'customer-new-form') do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-start w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.label :name, 'Nombre:', class: 'label-style required' %>
+      <%= form.text_field :name, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :name } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :phone_code, 'Lada:', class: 'label-style required' %>
+      <%= form.select :phone_code, customer_phone_codes_options, { include_blank: true }, class: "input-style" %>
+      <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :phone_code } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :phone, 'Teléfono:', class: 'label-style required' %>
+      <%= form.text_field :phone, maxLength: 10, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :phone } %>
+      <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :mode } %>
+    </div>
+  </section>
+
+  <div class="flex flex-col w-full">
+    <%= form.label :address, 'Dirección:', class: 'label-style' %>
+    <%= form.text_field :address, class: 'input-style' %>
+    <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :address } %>
+  </div>
+
+  <div class="flex flex-col w-full">
+    <%= form.label :notes, 'Notas:', class: 'label-style' %>
+    <%= form.text_field :notes, class: 'input-style' %>
+    <%= render 'shared/forms/error_field', { object: add_customer_form, attribute: :notes } %>
+  </div>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: 'btn-success text-xs' %>
+  </div>
+<% end %>

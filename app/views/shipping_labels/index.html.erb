@@ -1,0 +1,34 @@
+<%= render 'shared/pages/markup', { nav_title: 'Guias de rastreo' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Guias de rastreo', description: 'Selecciona el viaje al cual quieras agregar/actualizar las guias de rastreo de los envios.' } %>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Fecha del viaje</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @trips.each do |trip| %>
+                <tr
+                  onclick="window.location='<%= packages_shipping_labels_path(trip_id: trip.id) %>'"
+                  class="table-row-link "
+                >
+                  <td class="table-text">
+                    <%= trip.date_readable %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+
+<% end %>

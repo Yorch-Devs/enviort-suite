@@ -1,0 +1,31 @@
+<section id="packages-table">
+  <% if packages.any? %>
+    <div class="overflow-x-auto">
+      <div class="inline-block w-full align-middle">
+        <table class="relative w-full divide-y divide-gray-200">
+          <thead>
+            <tr>
+              <th scope="col" class="table-title text-gray-500">Nombre</th>
+              <th scope="col" class="table-title text-gray-500">Declaración</th>
+              <th scope="col" class="table-title text-gray-500">Notas</th>
+              <th scope="col" class="table-title text-gray-500">Peso (lb)</th>
+              <th scope="col" class="table-title text-gray-500">Cargo por sobrepeso</th>
+              <th scope="col" class="table-title text-gray-500">Precio</th>
+              <th scope="col" class="table-title text-gray-500">Seguro</th>
+              <th scope="col" class="table-title text-gray-500">Cargo por zona</th>
+              <th scope="col" class="table-title text-gray-500">Total</th>
+              <th scope="col" class="table-title text-gray-500"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200" id="packages">
+            <% packages.each do |package| %>
+              <%= render 'packages/package', { package: } %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div class="text-xs sm:text-sm text-gray-400">Sin paquetes agregados</div>
+  <% end %>
+</section>

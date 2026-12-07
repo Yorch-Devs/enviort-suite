@@ -1,0 +1,99 @@
+<%= render 'shared/pages/markup', { nav_title: @user.name } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_users_path, title: @user.name } %>
+    <%= render 'shared/pages/page_title', { title: @user.name, description: 'Información detallada de este usuario' } %>
+
+    <% if @user.employee? %>
+      <section class="flex items-center justify-end w-full">
+        <%= link_to 'Editar', edit_admin_user_path(@user), class: "btn-primary" %>
+      </section>
+    <% end %>
+
+    <section class="section-container">
+      <dl class="divide-y divide-gray-100">
+        <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-4">
+          <dt class="text-sm font-medium text-gray-900">Nombre:</dt>
+          <dd class="text-sm text-gray-700 sm:col-span-2">
+            <%= @user.name %>
+          </dd>
+        </div>
+        <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-4">
+          <dt class="text-sm font-medium text-gray-900">Correo electrónico:</dt>
+          <dd class="text-sm text-gray-700 sm:col-span-2">
+            <%= @user.email %>
+          </dd>
+        </div>
+        <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-4">
+          <dt class="text-sm font-medium text-gray-900">Permisos:</dt>
+          <dd class="text-sm text-gray-700 sm:col-span-2">
+
+            <div class="flex items-center justify-end mb-4">
+              <span class="text-xs text-gray-400">
+                <%= @user.total_permissions_counter %> de <%= total_permissions_available %> disponibles
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <div class="flex flex-col gap-3 border border-gray-100 rounded-xl p-4">
+                <%= render 'admin/users/show/permissions/header', title: 'Operaciones', icon: 'fa-solid fa-truck-fast', color: 'indigo' %>
+                <div class="flex flex-col gap-1.5">
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Envios', active: @user.can?(permission_shipments_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Viajes', active: @user.can?(permission_trips_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Guias de rastreo', active: @user.can?(permission_shipping_labels_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Estatus de paquetes', active: @user.can?(permission_packages_statuses_read) %>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3 border border-gray-100 rounded-xl p-4">
+                <%= render 'admin/users/show/permissions/header', title: 'Catálogo', icon: 'fa-solid fa-layer-group', color: 'orange' %>
+                <div class="flex flex-col gap-1.5">
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Clientes', active: @user.can?(permission_customers_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Destinos', active: @user.can?(permission_recipients_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Productos', active: @user.can?(permission_products_read) %>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3 border border-gray-100 rounded-xl p-4">
+                <%= render 'admin/users/show/permissions/header', title: 'Finanzas', icon: 'fa-solid fa-sack-dollar', color: 'emerald' %>
+                <div class="flex flex-col gap-1.5">
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Gastos', active: @user.can?(permission_expenses_read) %>
+                  <%= render 'admin/users/show/permissions/permission_row', label: 'Reportes', active: @user.can?(permission_reports_read) %>
+                </div>
+              </div>
+            </div>
+          </dd>
+        </div>
+        <div class="py-6 sm:grid sm:grid-cols-3 sm:gap-4">
+          <dt class="text-sm font-medium text-gray-900">Envios registrados:</dt>
+          <dd class="text-sm text-gray-700 sm:col-span-2">
+            <%= @user.total_shipments_registered_count %>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <% if @user.employee? && @user.no_shipments_registered? %>
+      <div class="bg-white border border-red-200 border-l-4 border-l-red-500 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center text-base shrink-0">
+            ⚠️
+          </div>
+          <div>
+            <div class="font-bold text-sm text-gray-900">Eliminar usuario</div>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+              Esta acción no se puede deshacer. Se eliminará el acceso y los datos de este usuario de forma permanente.
+            </p>
+          </div>
+        </div>
+
+        <div class="pl-11">
+            <%= button_to 'Eliminar usuario', admin_user_path(@user),
+              method: :delete,
+              class: "bg-red-500 hover:brightness-95 text-white text-sm font-semibold rounded-lg px-4 py-2.5",
+              form: { data: { turbo_confirm: '¿Estás seguro de eliminar a este usuario? Esta acción no se puede deshacer.' } }
+            %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+<% end %>

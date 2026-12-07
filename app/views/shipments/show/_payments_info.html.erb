@@ -1,0 +1,43 @@
+<section class="section-container w-full border-l-4 border-green-500 gap-5" data-controller="shipment-accordion">
+  <div class="flex items-center justify-between w-full">
+    <section class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center">
+        <i class="fa-solid fa-money-bills text-green-600"></i>
+      </div>
+
+      <div class="flex flex-col">
+        <span class="font-semibold text-sm">Pagos</span>
+        <span class="text-xs text-gray-400">Pagos realizados</span>
+      </div>
+    </section>
+
+    <section class="flex items-center gap-2">
+      <%= render 'shipments/show/statuses/payments', { shipment: } %>
+
+      <% if shipment.not_saved? %>
+        <div id="payments-angle-up" data-action="click->shipment-accordion#togglePaymentsInfo" class="cursor-pointer">
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div id="payments-angle-down" data-action="click->shipment-accordion#togglePaymentsInfo" class="cursor-pointer hidden">
+          <i class="fa-solid fa-angle-up"></i>
+        </div>
+      <% end %>
+    </section>
+  </div>
+
+  <%= render 'payments/payments', { payments: } %>
+
+  <div id="payments-info" class="hidden">
+    <div class="mt-3">
+      <%=
+        render 'payments/form',
+        {
+          model: create_payment_form,
+          url: shipment_payments_path(shipment),
+          method: :post,
+          shipment:,
+        }
+      %>
+    </div>
+  </div>
+</section>

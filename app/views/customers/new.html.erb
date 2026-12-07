@@ -1,0 +1,9 @@
+<%= render 'shared/pages/markup', { nav_title: 'Nuevo cliente' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: customers_path, title: 'Nuevo cliente' } %>
+    <%= render 'shared/pages/page_title', { title: 'Nuevo cliente', description: 'Ingresa los datos del nuevo cliente' } %>
+    <section class="section-container">
+      <%= render "form", customer: @customer %>
+    </section>
+  </section>
+<% end %>

@@ -1,0 +1,27 @@
+<%= form_with(model:, url:, id: 'payment-form', class: "flex flex-col w-full gap-2") do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-center gap-2 w-full">
+    <div class="w-full flex flex-col">
+      <%= form.label :amount, 'Cantidad:', class: 'label-style required' %>
+      <%= form.number_field :amount, step: :any, class: "input-style", placeholder: '0.0' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :amount } %>
+    </div>
+
+    <div class="w-full flex flex-col">
+      <%= form.label :payment_method, 'Método de pago:', class: 'label-style required' %>
+      <%= form.select(
+          :payment_method,
+          Payment::payment_methods.keys.map { |option| [payment_method_readable(option), option] },
+          { include_blank: true },
+          { class: "input-style" }
+        )
+      %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :payment_method } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: "btn-success text-xs" %>
+  </div>
+<% end %>
+
+

@@ -1,0 +1,53 @@
+<%= render 'shared/pages/markup', { nav_title: 'Destinos' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Destinos', description: 'Lista de destinos registrados en la plataforma' } %>
+    </div>
+
+    <div class="flex justify-end items-center">
+      <%= link_to 'Añadir destino', new_recipient_path, class: "btn-white" %>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Nombre</th>
+                <th scope="col" class="table-title">Teléfono</th>
+                <th scope="col" class="table-title">Ciudad</th>
+                <th scope="col" class="table-title">Estado</th>
+                <th scope="col" class="table-title">Lugar de entrega</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @recipients.each do |recipient| %>
+                <tr
+                  onclick="window.location='<%= recipient_path(recipient) %>'"
+                  class="table-row-link "
+                >
+                  <td class="table-text">
+                    <%= truncate(recipient.name, length: 30) %>
+                  </td>
+                  <td class="table-text">
+                    <%= recipient.phone %>
+                  </td>
+                  <td class="table-text">
+                    <%= recipient.city %>
+                  </td>
+                  <td class="table-text">
+                    <%= mexico_state_readable(recipient.state) %>
+                  </td>
+                  <td class="table-text">
+                    <%= recipient.delivery_type_humanize %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

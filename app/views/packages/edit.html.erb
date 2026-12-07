@@ -1,0 +1,14 @@
+<%= turbo_frame_tag 'package-frame' do %>
+  <section class="w-full flex flex-col h-full">
+    <%= render 'shared/modals/index', { title: 'Editar paquete', description: 'Ingresa la información a actualizar' } do %>
+      <%=
+        render 'form',
+        {
+          model: @update_package_form,
+          url: shipment_package_path(@package.shipment, @package),
+          method: :patch,
+        }
+      %>
+    <% end %>
+  </section>
+<% end %>

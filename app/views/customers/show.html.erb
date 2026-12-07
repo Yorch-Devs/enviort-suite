@@ -1,0 +1,153 @@
+<%= render 'shared/pages/markup', { nav_title: @customer.name } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: customers_path, title: @customer.name } %>
+    <%= render 'shared/pages/page_title', { title: @customer.name, description: 'Información detallada del cliente' } %>
+    <div class="flex items-center justify-end">
+      <%= link_to 'Editar', edit_customer_path(@customer), class: "btn-primary" %>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+      <section class="section-container">
+        <h2 class="text-lg font-semibold text-blue-700 mb-5">
+          Información del cliente
+        </h2>
+
+        <dl class="space-y-2">
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Nombre</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @customer.name %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Teléfono</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              +<%= @customer.phone_code %> <%= @customer.phone %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Cliente desde</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @customer.created_at_readable %>
+            </dd>
+          </div>
+
+          <% if @customer.address.present? %>
+            <div>
+              <dt class="text-sm text-gray-400 font-light">Notas</dt>
+              <dd class="text-sm font-semibold text-gray-900">
+                <%= @customer.address %>
+              </dd>
+            </div>
+          <% end %>
+
+          <% if @customer.notes.present? %>
+            <div>
+              <dt class="text-sm text-gray-400 font-light">Notas</dt>
+              <dd class="text-sm font-semibold text-gray-900">
+                <%= @customer.notes %>
+              </dd>
+            </div>
+          <% end %>
+        </dl>
+      </section>
+
+      <section class="section-container">
+        <h2 class="text-lg font-semibold text-blue-700 mb-5">
+          Resumen
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-lg bg-gray-50 px-2 sm:px-4 py-4 border border-gray-200">
+            <div class="text-sm text-gray-500">
+              Total de envíos hechos
+            </div>
+
+            <div class="text-3xl font-semibold mt-2">
+              <%= @customer.total_shipments_registered_count %>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-gray-50 px-2 sm:px-4 py-4 border border-gray-200">
+            <div class="text-sm text-gray-500">
+              Último envío
+            </div>
+
+            <div class="text-lg font-semibold mt-2">
+              <%= @customer.last_shipment_date %>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">No. de envio</th>
+                <th scope="col" class="table-title">Fecha de registro</th>
+                <th scope="col" class="table-title">Viaje</th>
+                <th scope="col" class="table-title">Destino</th>
+                <th scope="col" class="table-title">Creado por</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @customer.shipments_registered.each do |shipment| %>
+                <tr
+                  class="table-row-link"
+                  onclick="window.location='<%= shipment_path(shipment) %>'"
+                >
+                  <td class="table-text">
+                    <%= shipment.shipment_number_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.registered_at_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.trip_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.recipient_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.user_name %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <% if @customer.no_shipments_registered? %>
+      <div class="bg-white border border-red-200 border-l-4 border-l-red-500 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center text-base shrink-0">
+            ⚠️
+          </div>
+          <div>
+            <div class="font-bold text-sm text-gray-900">Eliminar cliente</div>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+              Esta acción no se puede deshacer. Se eliminará este cliente de forma permanente.
+            </p>
+          </div>
+        </div>
+
+        <div class="pl-11">
+          <%= button_to customer_path(@customer),
+            method: :delete,
+            class: "btn-danger",
+            form: { data: { turbo_confirm: '¿Estás seguro de eliminar este cliente? Esta acción no se puede deshacer.' } } do %>
+            Eliminar cliente
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+<% end %>

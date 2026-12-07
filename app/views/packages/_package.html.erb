@@ -1,0 +1,48 @@
+<tr id="package-<%= package.id %>">
+  <td class="table-text text-orange-600">
+    <%= package.name %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= truncate(package.declaration_readable, length: 30) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= truncate(package.public_notes_readable, length: 30) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= package.weight_lb.presence || '--' %> lb
+  </td>
+  <td class="table-text text-orange-600">
+    <%= currency_readable(package.overweight_fee) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= currency_readable(package.price) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= currency_readable(package.insurance_cost) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= currency_readable(package.zone_fee) %>
+  </td>
+  <td class="table-text text-orange-600">
+    <%= currency_readable(package.total_price) %>
+  </td>
+  <td>
+    <div class="flex items-center gap-3 justify-end">
+      <% if package.shipment.not_saved? %>
+        <%=
+          link_to edit_shipment_package_path(package.shipment, package),
+          id: "edit-package-#{package.id}",
+          data: { turbo_frame: 'package-frame' } do %>
+          <i class="fa-solid fa-pen-to-square text-blue-500 text-xs"></i>
+        <% end %>
+        <%=
+          button_to shipment_package_path(package.shipment, package),
+          method: :delete,
+          id: "delete-package-#{package.id}",
+          form: { data: { turbo_confirm: 'Estas seguro de eliminar este paquete?' } } do %>
+          <i class="fa-solid fa-trash text-red-500 text-xs"></i>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+</tr>

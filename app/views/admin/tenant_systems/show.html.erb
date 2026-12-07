@@ -1,0 +1,62 @@
+<%= render 'shared/pages/markup', { nav_title: 'Ajustes generales' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_path, title: 'Ajustes generales' } %>
+    <%= render 'shared/pages/page_title', { title: 'Ajustes generales', description: 'Configuración y ajustes generales de la plataforma' } %>
+
+    <div class="flex items-center justify-end">
+      <%= link_to 'Editar ajustes', edit_admin_tenant_system_path(tenant_system), class: 'btn-primary' %>
+    </div>
+
+    <section class="section-container">
+      <dl class="divide-y divide-gray-100">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4">
+          <dt class="flex items-center gap-3">
+            <div class="flex size-10 flex-none items-center justify-center rounded-full bg-blue-50 text-blue-600">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-gray-900">Estatus del sistema</span>
+              <span class="text-xs font-light text-gray-500">Determina si los usuarios pueden usar la plataforma</span>
+            </div>
+          </dt>
+          <dd>
+            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset <%= tenant_system_status_classes(tenant_system.status) %>">
+              <span class="size-1.5 rounded-full bg-current"></span>
+              <%= tenant_system.status_formatted %>
+            </span>
+          </dd>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4">
+          <dt class="flex items-center gap-3">
+            <div class="flex size-10 flex-none items-center justify-center rounded-full bg-orange-50 text-orange-600">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-gray-900">Cargo extra por zona</span>
+              <span class="text-xs font-light text-gray-500">Se suma a cada paquete cuando la recolección es en zona lejana o de difícil acceso</span>
+            </div>
+          </dt>
+          <dd class="text-lg font-bold text-gray-900">
+            <%= currency_readable(tenant_system.zone_fee) %>
+          </dd>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4">
+          <dt class="flex items-center gap-3">
+            <div class="flex size-10 flex-none items-center justify-center rounded-full bg-gray-50 text-gray-600">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold text-gray-900">Última actualización</span>
+              <span class="text-xs font-light text-gray-500">Fecha del último cambio en estos ajustes</span>
+            </div>
+          </dt>
+          <dd class="text-sm text-gray-700">
+            <%= I18n.l(tenant_system.updated_at.to_time, format: :long) %>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </section>
+<% end %>

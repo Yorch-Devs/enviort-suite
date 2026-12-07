@@ -1,0 +1,28 @@
+on:
+  workflow_call:
+
+jobs:
+  test-non-system-suite:
+    name: Test Non System Suite
+    uses: ./.github/workflows/test-non-system-suite.yml
+    secrets: inherit
+
+  test-system-dashboard:
+    name: Test System Dashboard
+    uses: ./.github/workflows/test-system-dashboard.yml
+    secrets: inherit
+
+  test-system-session:
+    name: Test System Session
+    uses: ./.github/workflows/test-system-session.yml
+    secrets: inherit
+
+  test-system-shipments:
+    name: Test System Shipments
+    uses: ./.github/workflows/test-system-shipments.yml
+    secrets: inherit
+
+  test-system-trips:
+    name: Test System Trips
+    uses: ./.github/workflows/test-system-trips.yml
+    secrets: inherit

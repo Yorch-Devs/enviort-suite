@@ -1,0 +1,90 @@
+<%= render 'shared/pages/markup', { nav_title: 'Reporte de ventas por viaje' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: reports_trips_path, title: 'Reporte de ventas por viaje' } %>
+    <%= render 'shared/pages/page_title', { title: 'Reporte de ventas por viaje', description: 'Información financiera detallada del viaje' } %>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white py-4 px-2 sm:px-4 shadow-sm">
+      <div class="flex items-center gap-4">
+        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-50">
+          <i class="fa-solid fa-truck-plane text-3xl text-blue-600"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-light text-gray-500">Viaje del</span>
+          <span class="text-2xl font-semibold text-gray-900"><%= @trip.date_readable %></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 sm:gap-8 text-center">
+        <div class="flex flex-col">
+          <span class="text-2xl font-bold text-gray-900"><%= @shipments.size %></span>
+          <span class="text-xs font-light text-gray-500">Envíos</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl font-bold text-gray-900"><%= @trip.packages_registered.count %></span>
+          <span class="text-xs font-light text-gray-500">Paquetes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="section-container">
+        <p class="text-sm font-medium text-blue-500"><i class="fa-solid fa-tags"></i> Total vendido</p>
+        <p class="mt-3 text-3xl font-bold tracking-tight text-blue-900"><%= currency_readable(@trip.revenue_registered) %></p>
+      </div>
+
+      <div class="section-container">
+        <p class="text-sm font-medium text-emerald-500"><i class="fa-solid fa-hand-holding-dollar"></i> Total cobrado</p>
+        <p class="mt-3 text-3xl font-bold tracking-tight text-emerald-900"><%= currency_readable(@trip.total_paid_registered) %></p>
+      </div>
+
+      <div class="rounded-2xl border border-red-200 bg-red-50 py-4 px-2 sm:px-4 shadow-sm">
+        <p class="text-sm font-medium text-red-700"><i class="fa-solid fa-money-bill-transfer"></i> Total de gastos</p>
+        <p class="mt-3 text-3xl font-bold tracking-tight text-red-700"><%= currency_readable(@trip.expenses_registered) %></p>
+      </div>
+    </div>
+
+    <div class="section-container gap-4">
+      <h3 class="font-semibold">Detalle por envío</h3>
+
+      <% if @shipments.any? %>
+        <section class="overflow-x-auto">
+          <div class="inline-block w-full align-middle">
+            <table class="relative w-full divide-y divide-gray-200">
+              <thead>
+                <tr>
+                  <th scope="col" class="table-title">No. de envío</th>
+                  <th scope="col" class="table-title">Fecha de registro</th>
+                  <th scope="col" class="table-title">Cliente</th>
+                  <th scope="col" class="table-title">Destino</th>
+                  <th scope="col" class="table-title">Registrado por</th>
+                  <th scope="col" class="table-title">Paquetes</th>
+                  <th scope="col" class="table-title">Vendido</th>
+                  <th scope="col" class="table-title">Cobrado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <% @shipments.each do |shipment| %>
+                  <tr
+                    onclick="window.location='<%= shipment_path(shipment) %>'"
+                    class="table-row-link"
+                  >
+                    <td class="table-text"><%= shipment.shipment_number_readable %></td>
+                    <td class="table-text"><%= shipment.registered_at_readable %></td>
+                    <td class="table-text"><%= shipment.customer_name %></td>
+                    <td class="table-text"><%= shipment.recipient_name %></td>
+                    <td class="table-text"><%= shipment.user_name %></td>
+                    <td class="table-text"><%= shipment.packages.size %></td>
+                    <td class="table-text"><%= currency_readable(shipment.total_sold) %></td>
+                    <td class="table-text"><%= currency_readable(shipment.total_paid) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      <% else %>
+        <span class="text-xs sm:text-sm text-gray-400">Sin envíos registrados</span>
+      <% end %>
+    </div>
+  </section>
+<% end %>

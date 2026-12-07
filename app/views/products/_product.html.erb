@@ -1,0 +1,18 @@
+<tr class="table-row">
+  <td class="table-text">
+    <%= product.name %>
+  </td>
+  <td class="table-text">
+    <%= currency_readable(product.price) %>
+  </td>
+  <td>
+    <div class="flex items-center gap-3 justify-end">
+      <%= link_to edit_product_path(product) do %>
+        <i class="fa-solid fa-pen-to-square text-blue-500"></i>
+      <% end %>
+      <%= button_to product_path(product), method: :delete, form: { data: { turbo_confirm: 'Estas seguro de eliminar este producto?' } } do %>
+        <i class="fa-solid fa-trash text-red-500"></i>
+      <% end %>
+    </div>
+  </td>
+</tr>

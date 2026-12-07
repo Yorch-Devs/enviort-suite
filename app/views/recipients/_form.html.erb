@@ -1,0 +1,88 @@
+<%= form_with(model: recipient, data: { controller: 'recipients' }, class: "flex flex-col w-full gap-2") do |form| %>
+  <div class="flex flex-col sm:flex-row w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.label :name, 'Nombre:', class: 'label-style required' %>
+      <%= form.text_field :name, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :name } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :phone, 'Teléfono:', class: 'label-style required' %>
+      <%= form.text_field :phone, maxLength: 10, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :phone } %>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.label :city, 'Ciudad:', class: 'label-style required' %>
+      <%= form.text_field :city, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :city } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :state, 'Estado:', class: 'label-style required' %>
+      <%=
+        form.select(
+          :state,
+          RecipientsMixins::StatesMixin::MEXICO_STATES.map { |option| [mexico_state_readable(option), option] },
+          { include_blank: true },
+          { class: 'input-style w-full' }
+        )
+      %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :state } %>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <span class="label-style required">Lugar de entrega: </span>
+    <div class="flex items-center gap-2 w-full">
+      <%= form.radio_button :delivery_type, 'home', { data: { action: 'click->recipients#onClickHome' }, class: 'text-cyan-500' } %>
+      <%= form.label :delivery_type, for: 'home', class: 'text-sm font-light w-full' do %>
+        Casa
+      <% end %>
+    </div>
+
+    <div class="flex items-center gap-2 w-full">
+      <%= form.radio_button :delivery_type, 'pick_up', { data: { action: 'click->recipients#onClickPickUp' }, class: 'text-cyan-500' } %>
+      <%= form.label :delivery_type, for: 'pick_up', class: 'text-sm font-light w-full' do %>
+        Recoger en oficinas
+      <% end %>
+    </div>
+    <%= render 'shared/forms/error_field', { object: recipient, attribute: :delivery_type } %>
+  </div>
+
+  <% if recipient.delivery_type.eql?(delivery_type_as_home) %>
+    <section id="home-fields" class="flex flex-col gap-3">
+  <% else %>
+    <section id="home-fields" class="hidden flex flex-col gap-3">
+  <% end %>
+    <div>
+      <%= form.label :zip_code, 'Código postal:', class: 'label-style' %>
+      <%= form.text_field :zip_code, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :zip_code } %>
+    </div>
+
+    <div>
+      <%= form.label :home_address, 'Dirección de casa:', class: 'label-style' %>
+      <%= form.text_field :home_address, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :home_address } %>
+    </div>
+  </section>
+
+  <% if recipient.delivery_type.eql?(delivery_type_as_pick_up) %>
+    <section id="office-fields" class="flex flex-col gap-3">
+  <% else %>
+    <section id="office-fields" class="hidden flex flex-col gap-3">
+  <% end %>
+    <div>
+      <%= form.label :pickup_location, 'Dirección:', class: 'label-style' %>
+      <%= form.text_field :pickup_location, rows: 5, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: recipient, attribute: :pickup_location } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: 'btn-success' %>
+  </div>
+<% end %>

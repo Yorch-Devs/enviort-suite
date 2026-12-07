@@ -1,0 +1,125 @@
+<%= render 'shared/pages/markup', { nav_title: @trip.date_readable } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: trips_path, title: @trip.date_readable } %>
+    <%= render 'shared/pages/page_title', { title: @trip.date_readable, description: 'Información detallada del viaje' } %>
+
+    <section class="flex items-center justify-end">
+      <%= link_to edit_trip_path(@trip), class: 'btn-primary' do %>
+        Editar viaje
+      <% end %>
+    </section>
+
+    <section id='report-summary' class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+          Total de envíos
+        </p>
+        <p class="mt-2 text-3xl font-bold text-gray-900">
+          <%= current_user.employee? ? '--' : @trip.shipments.count %>
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+          Envíos registrados
+        </p>
+        <p class="mt-2 text-3xl font-bold text-gray-900">
+          <%= current_user.employee? ? '--' : @trip.shipments_registered.count %>
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+          Envíos pendientes
+        </p>
+        <p class="mt-2 text-3xl font-bold text-gray-900">
+          <%= current_user.employee? ? '--' : @trip.pending_shipments.count %>
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">
+          Paquetes registrados
+        </p>
+        <p class="mt-2 text-3xl font-bold text-gray-900">
+          <%= current_user.employee? ? '--' : @trip.packages_registered.count %>
+        </p>
+      </div>
+    </section>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">No. envio</th>
+                <th scope="col" class="table-title">Estatus</th>
+                <th scope="col" class="table-title">Fecha de registro</th>
+                <th scope="col" class="table-title">Cliente</th>
+                <th scope="col" class="table-title">Destino</th>
+                <th scope="col" class="table-title">Creado por</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @shipments.each do |shipment| %>
+                <tr
+                  onclick="window.location='<%= shipment_path(shipment) %>'"
+                  class="table-row-link"
+                >
+                  <td class="table-text">
+                    <%= shipment.shipment_number_readable %>
+                  </td>
+                  <td class="table-text">
+                    <div>
+                      <span class="<%= shipment_status_style(shipment.status) %>">
+                        <%= shipment.status_readable %>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.registered_at_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.customer_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.recipient_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.user_name %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <% if @trip.no_shipments_registered? %>
+      <div class="bg-white border border-red-200 border-l-4 border-l-red-500 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center text-base shrink-0">
+            ⚠️
+          </div>
+          <div>
+            <div class="font-bold text-sm text-gray-900">Eliminar viaje</div>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+              Esta acción no se puede deshacer. Se eliminará este viaje de forma permanente.
+            </p>
+          </div>
+        </div>
+
+        <div class="pl-11">
+          <%= button_to trip_path(@trip),
+            method: :delete,
+            class: "btn-danger",
+            form: { data: { turbo_confirm: '¿Estás seguro de eliminar este viaje? Esta acción no se puede deshacer.' } } do %>
+            Eliminar viaje
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+<% end %>

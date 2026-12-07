@@ -1,0 +1,34 @@
+<%= turbo_frame_tag 'package-frame' %>
+<%= turbo_frame_tag 'customer-frame' %>
+<%= turbo_frame_tag 'recipient-frame' %>
+<%= turbo_frame_tag 'confirm-frame' %>
+
+<%= render 'shared/pages/markup', { nav_title: 'Detalles del envio' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: shipment_back_path(@shipment), title: 'Detalles del envio' } %>
+    <%= render 'shared/pages/page_title', { title: "Envio No. #{@shipment.shipment_number_readable}", description: '' } %>
+
+    <section class="flex flex-col sm:flex-row w-full sm:items-center sm:justify-between gap-2">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-sm">
+        <span class="<%= shipment_status_style(@shipment.status) %>">
+          <%= @shipment.status_readable %>
+        </span>
+        <span class="text-blue-500 font-semibold bg-indigo-100 px-3 py-1 rounded-full">
+          <i class="fa-solid fa-truck-plane"></i> Viaje: <%= @shipment.trip_readable %>
+        </span>
+      </div>
+      <section class="flex items-center justify-end">
+        <%= button_to 'Añadir envio', shipments_path, method: :post, class: "btn-white" %>
+      </section>
+    </section>
+
+    <section class="flex flex-col gap-5">
+      <%= render 'shipments/show/customer_info', { shipment: @shipment, add_customer_form: @data[:add_customer_form], search_customer_form: @data[:search_customer_form] } %>
+      <%= render 'shipments/show/recipient_info', { shipment: @shipment, add_recipient_form: @data[:add_recipient_form], search_recipient_form: @data[:search_recipient_form] } %>
+      <%= render 'shipments/show/packages_info', { shipment: @shipment, packages: @data[:packages], create_package_form: @data[:create_package_form] } %>
+      <%= render 'shipments/show/payments_info', { shipment: @shipment, payments: @data[:payments], create_payment_form: @data[:create_payment_form] } %>
+      <%= render 'shipments/show/balance_summary', { shipment: @shipment } %>
+      <%= render 'shipments/show/btn_actions', { shipment: @shipment } %>
+    </section>
+  </section1>
+<% end %>

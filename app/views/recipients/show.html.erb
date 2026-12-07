@@ -1,0 +1,160 @@
+<%= render 'shared/pages/markup', { nav_title: @recipient.name } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: recipients_path, title: @recipient.name } %>
+    <%= render 'shared/pages/page_title', { title: @recipient.name, description: 'Información detallada del destino' } %>
+
+    <div class="flex items-center justify-end">
+      <%= link_to 'Editar', edit_recipient_path(@recipient), class: "btn-primary" %>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+      <section class="section-container">
+        <h2 class="text-lg font-semibold text-blue-700 mb-5">
+          Destinatario
+        </h2>
+
+        <dl class="space-y-5">
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Nombre</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.name %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Teléfono</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.phone %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Registrado desde</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.created_at_readable %>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section-container">
+        <h2 class="text-lg font-semibold text-blue-700 mb-5">
+          Entrega
+        </h2>
+
+        <dl class="space-y-5">
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Tipo de entrega</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.delivery_type_humanize %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Dirección / Oficina</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.destination_address %>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section-container">
+        <h2 class="text-lg font-semibold text-blue-700 mb-5">
+          Ubicación
+        </h2>
+
+        <dl class="space-y-5">
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Ciudad</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.city %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Estado</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= mexico_state_readable(@recipient.state) %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm text-gray-400 font-light">Código postal</dt>
+            <dd class="text-sm font-semibold text-gray-900">
+              <%= @recipient.zip_code_readable %>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th class="table-title">No. envío</th>
+                <th class="table-title">Fecha de registro</th>
+                <th class="table-title">Viaje</th>
+                <th class="table-title">Cliente</th>
+                <th class="table-title">Creado por</th>
+              </tr>
+            </thead>
+
+            <tbody class="bg-white">
+              <% @recipient.shipments_registered.each do |shipment| %>
+                <tr
+                  class="table-row-link"
+                  onclick="window.location='<%= shipment_path(shipment) %>'"
+                >
+                  <td class="table-text">
+                    <%= shipment.shipment_number_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.registered_at_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.trip_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.customer_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.user_name %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <% if @recipient.no_shipments_registered? %>
+      <div class="bg-white border border-red-200 border-l-4 border-l-red-500 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center text-base shrink-0">
+            ⚠️
+          </div>
+          <div>
+            <div class="font-bold text-sm text-gray-900">Eliminar destino</div>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+              Esta acción no se puede deshacer. Se eliminará este destino de forma permanente.
+            </p>
+          </div>
+        </div>
+
+        <div class="pl-11">
+          <%= button_to recipient_path(@recipient),
+            method: :delete,
+            class: "btn-danger",
+            form: { data: { turbo_confirm: '¿Estás seguro de eliminar este destino? Esta acción no se puede deshacer.' } } do %>
+            Eliminar destino
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+<% end %>

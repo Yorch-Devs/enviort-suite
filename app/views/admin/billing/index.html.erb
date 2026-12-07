@@ -1,0 +1,58 @@
+<%= render 'shared/pages/markup', { nav_title: 'Facturación' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_path, title: 'Facturación' } %>
+    <%= render 'shared/pages/page_title', { title: 'Facturación', description: 'Información de facturación del sistema' } %>
+
+    <div class="flex items-center w-full justify-end gap-2">
+      <span class="text-xs font-light text-gray-500">Estatus del sistema</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset <%= tenant_system_status_classes(tenant_system.status) %>">
+        <span class="size-1.5 rounded-full bg-current"></span>
+        <%= tenant_system.status_formatted %>
+      </span>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Folio</th>
+                <th scope="col" class="table-title">Descripción</th>
+                <th scope="col" class="table-title">Fecha de vencimiento</th>
+                <th scope="col" class="table-title">Total</th>
+                <th scope="col" class="table-title">Estatus</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @tenant_invoices.each do |invoice| %>
+                <tr
+                  onclick="window.location='<%= admin_tenant_invoice_path(invoice) %>'"
+                  class="table-row-link"
+                >
+                  <td class="table-text">
+                    <%= invoice.invoice_number %>
+                  </td>
+                  <td class="table-text">
+                    <%= invoice.description %>
+                  </td>
+                  <td class="table-text">
+                    <%= invoice.due_date_formatted %>
+                  </td>
+                  <td class="table-text">
+                    <%= currency_readable(invoice.total_amount) %>
+                  </td>
+                  <td class="table-text">
+                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= tenant_invoice_status_classes(invoice.status) %>">
+                      <%= invoice.status_formatted %>
+                    </span>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

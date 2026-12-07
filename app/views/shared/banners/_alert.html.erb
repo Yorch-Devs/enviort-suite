@@ -1,0 +1,9 @@
+<div data-controller="banners" id="alert" class="flex items-center justify-between bg-red-50 px-5 py-2.5 font-medium text-xs sm:text-sm">
+  <div class="flex items-center gap-2">
+    <i class="fa-solid fa-circle-xmark text-red-400"></i>
+    <span class="text-red-800"><%= alert %></span>
+  </div>
+  <div data-action="click->banners#removeAlert" class="flex cursor-pointer items-center">
+    <i class="fa-solid fa-xmark text-red-500"></i>
+  </div>
+</div>

@@ -1,0 +1,220 @@
+es:
+  date:
+    day_names:
+      - Domingo
+      - Lunes
+      - Martes
+      - Miércoles
+      - Jueves
+      - Viernes
+      - Sábado
+    month_names:
+      -
+      - Enero
+      - Febrero
+      - Marzo
+      - Abril
+      - Mayo
+      - Junio
+      - Julio
+      - Agosto
+      - Septiembre
+      - Octubre
+      - Noviembre
+      - Diciembre
+  time:
+    formats:
+      long: '%A, %B %d, %Y'
+      short: '%b %d, %Y'
+
+  activemodel:
+    attributes:
+      session_forms/create_session:
+        email: El correo electrónico
+        password: La contraseña
+        user_id: El usuario
+      session_forms/forgot_password:
+        email: El correo electrónico
+      session_forms/reset_password:
+        password: La contraseña
+        password_confirmation: La contraseña
+        user: El usuario
+        reset_password_token: El token
+      shipments_forms/add_customer:
+        trip: El viaje
+        shipment: El envio
+        customer_id: El cliente
+        mode: El modo
+        name: El nombre
+        phone: El telefono
+        phone_code: La lada
+        notes: Las notas
+      shipments_forms/add_recipient:
+        trip: El viaje
+        shipment: El envio
+        recipient_id: El desitno
+        mode: El modo
+        name: El nombre
+        phone: El teléfono
+        city: La ciudad
+        state: El estado
+        zip_code: El codigo postal
+        delivery_type: El lugar de entrega
+        pickup_location: La direccion
+        home_address: La direccion
+      shipments_forms/search_customer:
+        name: El nombre
+        phone: El telefono
+      shipments_forms/search_recipient:
+        name: El nombre
+        phone: El telefono
+      shipments_forms/assign_shipment_number:
+        trip: El viaje
+        shipment: El envio
+      shipments_forms/update_customer:
+        shipment: El envio
+        customer: El cliente
+        name: El nombre
+        phone: El teléfono
+        phone_code: La lada
+        notes: Las notas
+      shipments_forms/update_recipient:
+        shipment: El envio
+        recipient: El destinatario
+        name: El nombre
+        phone: El teléfono
+        city: La ciudad
+        state: El estado
+        zip_code: El código postal
+        delivery_type: El tipo de entrega
+        pickup_location: El lugar de recolección
+        home_address: La dirección de domicilio
+      shipping_labels_forms/attach_shipping_label:
+        carrier: El servicio de paqueteria
+        tracking_number: La guia de rastreo
+        file: El archivo
+        package: El paqueteria
+        trip: El viaje
+      expenses_forms/create_expense:
+        title: El concepto
+        amount: El monto
+        expense: El gasto
+        trip: El viaje
+      expenses_forms/update_expense:
+        title: El concepto
+        amount: El monto
+        expense: El gasto
+        trip: El viaje
+      admin_forms/users/create_user:
+        name: El nombre
+        email: El correo electrónico
+        user: El usuario
+      admin_forms/users/update_user:
+        name: El nombre
+        user: El usuario
+      payments_forms/create_payment:
+        shipment: El envio
+        payment: El pago
+        payment_method: El método de pago
+        amount: La cantidad
+      packages_forms/create_package:
+        public_notes: Las notas
+        price: El precio
+        product_id: El producto
+        shipment: El envio
+        package: El paquete
+        package_insurance_plan_id: El seguro
+        weight_lb: El peso (lb)
+        overweight_fee: La tarifa por sobrepeso
+      packages_forms/update_package:
+        public_notes: Las notas
+        price: El precio
+        product_id: El producto
+        shipment: El envio
+        package: El paquete
+        package_insurance_plan_id: El seguro
+        weight_lb: El peso (lb)
+        overweight_fee: La tarifa por sobrepeso
+
+    errors:
+      models:
+        session_forms/create_session:
+          email_does_not_exist: no existe
+          invalid_password: es invalida
+        session_forms/forgot_password:
+          email_does_not_exist: no existe
+        session_forms/reset_password:
+          passwords_does_not_match: no coincide
+        shipments_forms/add_customer:
+          invalid_mode: es invalido
+          phone_exists: ya esta registrado
+        shipments_forms/add_recipient:
+          invalid_mode: es invalido
+        shipments_forms/confirm_shipment:
+          not_draft: no está como borrador
+        shipments_forms/update_customer:
+          phone_exists: ya está registrado
+        shipping_labels_forms/attach_shipping_label:
+          carrier_invalid: no es valido
+          invalid_file_content_type: es un formato invalido
+          size_invalid: es demasiado grande
+        admin_forms/users/create_user:
+          email_exists: ya esta registrado
+        payments_forms/create_payment:
+          invalid_payment_method: es invalido
+          amount_exceed: es mayor al monto pendiente por pagar
+        packages_forms/create_package:
+          product_does_not_exist: no existe
+          package_insurance_plan_does_not_exist: no existe
+        packages_forms/update_package:
+          product_does_not_exist: no existe
+          package_insurance_plan_does_not_exist: no existe
+
+      messages:
+        blank: 'no debe estar en blanco'
+        taken: 'ya ha sido registrado'
+        too_short: 'debe ser mínimo de %{count} caracteres'
+        too_long: 'debe tener como máximo %{count} caracteres'
+        wrong_length: 'debe ser de %{count} caracteres'
+        greater_than_or_equal_to: 'debe ser mayor o igual a %{count}'
+        greater_than: 'debe ser mayor a %{count}'
+        inclusion: no esta permitida
+
+  activerecord:
+    attributes:
+      trip:
+        date: La fecha
+      customer:
+        name: El nombre
+        phone: El teléfono
+        phone_code: La lada
+        notes: Las notas
+        address: La dirección
+      recipient:
+        name: El nombre
+        phone: El teléfono
+        city: La ciudad
+        state: El estado
+        zip_code: El codigo postal
+        delivery_type: El lugar de entrega
+        pickup_location: La direccion
+        home_address: La direccion
+      product:
+        name: El nombre
+        price: El precio
+
+    errors:
+      models:
+        recipient:
+          invalid_state: es invalido
+        product:
+          not_a_number: no es un numero
+
+      messages:
+        blank: 'no debe estar en blanco'
+        taken: 'ya ha sido registrado'
+        greater_than: 'debe ser mayor a %{count}'
+        greater_than_or_equal_to: 'debe ser mayor o igual a %{count}'
+        too_long: 'debe tener como máximo %{count} caracteres'
+        wrong_length: 'debe ser de %{count} caracteres'
+        inclusion: no esta permitida

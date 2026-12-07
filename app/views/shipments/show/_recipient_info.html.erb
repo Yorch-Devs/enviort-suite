@@ -1,0 +1,78 @@
+<section id="recipient-section" class="section-container w-full border-l-4 border-purple-500 gap-5" data-controller="shipment-accordion">
+  <div class="flex items-center justify-between w-full">
+    <section class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+        <i class="fa-solid fa-location-dot text-purple-600"></i>
+      </div>
+
+      <div class="flex flex-col">
+        <span class="font-semibold text-sm">Destino</span>
+        <span class="text-xs text-gray-400">Persona que recibe</span>
+      </div>
+    </section>
+
+    <section class="flex items-center gap-2">
+      <% if shipment.recipient %>
+        <span class="text-green-500 text-xs px-3 py-1 rounded-full bg-green-100 font-semibold">Completo</span>
+      <% else %>
+        <span class="text-gray-500 text-xs px-3 py-1 rounded-full bg-gray-100 font-semibold">Pendiente</span>
+      <% end %>
+
+      <% if shipment.not_saved? %>
+        <div id="recipient-angle-up" data-action="click->shipment-accordion#toggleRecipientInfo" class="cursor-pointer">
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div id="recipient-angle-down" data-action="click->shipment-accordion#toggleRecipientInfo" class="cursor-pointer hidden">
+          <i class="fa-solid fa-angle-up"></i>
+        </div>
+      <% end %>
+    </section>
+  </div>
+
+  <% if shipment.recipient %>
+    <div class="flex items-start justify-between w-full bg-slate-50 px-2 py-4 border border-slate-200 rounded-xl gap-2">
+      <section class="flex items-center gap-2">
+        <div class="uppercase text-xs sm:text-sm w-10 h-10 p-2 rounded-full bg-white border border-slate-200 flex items-center justify-center font-semibold">
+          <%= shipment.recipient_name[0, 2] %>
+        </div>
+
+        <div class="flex flex-col text-xs sm:text-sm">
+          <h2 class="font-semibold"><%= shipment.recipient_name %></h2>
+          <span class="text-gray-400">Tel. <%= shipment.recipient_phone %> </span>
+        </div>
+      </section>
+
+      <% if shipment.not_saved? %>
+        <section>
+          <%= link_to recipient_edit_shipment_path(shipment, recipient_id: shipment.recipient.id), data: { turbo_frame: 'recipient-frame' }  do %>
+            <span class="app-link">Editar</span>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div id="recipient-info" class="hidden flex flex-col gap-2">
+    <% if shipment.not_saved? %>
+      <section class="flex flex-col sm:flex-row sm:items-center justify-end gap-2">
+        <div data-controller="shipment" class="flex w-full justify-end sm:w-auto gap-2">
+          <button data-action="click->shipment#searchRecipient" class="btn-secondary text-xs">
+            Buscar
+          </button>
+          <button data-action="click->shipment#createRecipient" class="btn-primary text-xs">
+            Crear destino
+          </button>
+        </div>
+      </section>
+
+      <div id="recipient-new-section" class="hidden">
+        <%= render 'shipments/forms/recipient', { add_recipient_form: } %>
+      </div>
+
+      <div id="recipient-search-section" class="hidden">
+        <%= render 'shipments/forms/recipient_search', { search_recipient_form: } %>
+        <%= render 'shipments/recipients/search_results', { recipients: [] } %>
+      </div>
+    <% end %>
+  </div>
+</section>

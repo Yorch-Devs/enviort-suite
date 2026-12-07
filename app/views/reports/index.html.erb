@@ -1,0 +1,36 @@
+<%= render 'shared/pages/markup', { nav_title: 'Reportes' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Reportes', description: 'Información sobre reporte de ventas del negocio' } %>
+    </div>
+    <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="section-container gap-5">
+        <div class="w-10 h-10 flex items-center justify-center bg-indigo-600 rounded-full">
+          <i class="fa-solid fa-ranking-star text-xl text-white"></i>
+        </div>
+
+        <div class="font-medium text-2xl">Ventas por usuario</div>
+
+        <div class="text-gray-500 font-light">
+          Ventas diarias realizadas por cada usuario
+        </div>
+
+        <%= link_to 'Ir', reports_user_sales_path, class: 'btn-indigo text-base' %>
+      </div>
+
+      <div class="section-container gap-5">
+        <div class="w-10 h-10 flex items-center justify-center bg-emerald-600 rounded-full">
+          <i class="fa-solid fa-truck-plane text-xl text-white"></i>
+        </div>
+
+        <div class="font-medium text-2xl">Reporte de viajes</div>
+
+        <div class="text-gray-500 font-light">
+          Información sobre los viajes realizados en el negocio
+        </div>
+
+        <%= link_to 'Ir', reports_trips_path, class: 'btn-success text-base' %>
+      </div>
+    </div>
+  </section>
+<% end %>

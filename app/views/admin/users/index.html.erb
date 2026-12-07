@@ -1,0 +1,40 @@
+<%= render 'shared/pages/markup', { nav_title: 'Usuarios' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_path, title: 'Usuarios' } %>
+    <%= render 'shared/pages/page_title', { title: 'Usuarios', description: 'Información de los usuarios registrados en la plataforma' } %>
+
+    <div class="flex justify-end items-center">
+      <%= link_to 'Añadir usuario', new_admin_user_path, class: "btn-success" %>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Nombre</th>
+                <th scope="col" class="table-title">Correo electrónico</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @users.each do |user| %>
+                <tr
+                  onclick="window.location='<%= admin_user_path(user) %>'"
+                  class="table-row-link "
+                >
+                  <td class="table-text">
+                    <%= user.name %>
+                  </td>
+                  <td class="table-text">
+                    <%= user.email %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

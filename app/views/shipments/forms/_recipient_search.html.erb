@@ -1,0 +1,22 @@
+<%= form_with(model: search_recipient_form, url: recipient_search_shipment_path(@shipment), method: :post, class: "flex flex-col w-full gap-2", id: 'recipient-search-form') do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-start w-full gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.text_field :name, class: 'input-style', placeholder: 'Nombre' %>
+      <%= render 'shared/forms/error_field', { object: search_recipient_form, attribute: :name } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.text_field :phone, maxLength: 10, class: 'input-style', placeholder: 'Teléfono' %>
+      <%= render 'shared/forms/error_field', { object: search_recipient_form, attribute: :phone } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.text_field :zip_code, class: 'input-style', placeholder: 'Código Postal' %>
+      <%= render 'shared/forms/error_field', { object: search_recipient_form, attribute: :zip_code } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Buscar', class: 'btn-success text-xs' %>
+  </div>
+<% end %>

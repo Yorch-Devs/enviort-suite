@@ -1,0 +1,68 @@
+<%= render 'shared/pages/markup', { nav_title: 'Nuevo usuario' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_users_path, title: 'Nuevo usuario' } %>
+    <%= render 'shared/pages/page_title', { title: 'Nuevo usuario', description: 'Ingresa la información del nuevo usuario' } %>
+    <section class="section-container">
+      <%= form_with(model: @create_user_form, url: admin_users_path, method: :post, class: "flex flex-col w-full gap-5") do |form| %>
+        <div>
+          <%= form.label :name, 'Nombre:', class: 'label-style required' %>
+          <%= form.text_field :name, class: "input-style", placeholder: 'Nombre' %>
+          <%= render 'shared/forms/error_field', { object: @create_user_form, attribute: :name } %>
+        </div>
+
+        <div>
+          <%= form.label :email, 'Correo electrónico:', class: 'label-style required' %>
+          <%= form.email_field :email, class: "input-style", placeholder: 'Correo electrónico' %>
+          <%= render 'shared/forms/error_field', { object: @create_user_form, attribute: :email } %>
+        </div>
+
+        <div class="flex flex-col w-full gap-1">
+          <span class="label-style">Permisos:</span>
+          <span class="text-gray-400 text-sm mt-2">Operaciones</span>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :shipments_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :shipments_permissions, 'Envios', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :trips_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :trips_permissions, 'Viajes', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :shipping_labels_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :shipping_labels_permissions, 'Guias de rastreo', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :packages_statuses_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :packages_statuses_permissions, 'Estatus de envios', class: 'font-light text-sm' %>
+          </div>
+          <span class="text-gray-400 text-sm mt-2">Catalogo</span>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :customers_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :customers_permissions, 'Clientes', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :recipients_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :recipients_permissions, 'Destinos', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :products_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :products_permissions, 'Productos', class: 'font-light text-sm' %>
+          </div>
+          <span class="text-gray-400 text-sm mt-2">Finanzas</span>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :expenses_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :expenses_permissions, 'Gastos', class: 'font-light text-sm' %>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= form.check_box :reports_permissions, class: 'rounded-full text-cyan-500' %>
+            <%= form.label :reports_permissions, 'Reportes', class: 'font-light text-sm' %>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <%= form.submit 'Guardar', class: 'btn-success' %>
+        </div>
+      <% end %>
+    </section>
+  </section>
+<% end %>

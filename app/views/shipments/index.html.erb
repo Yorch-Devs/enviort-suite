@@ -1,0 +1,64 @@
+<%= render 'shared/pages/markup', { nav_title: 'Envios' } do %>
+  <section class="mx-auto w-full max-w-7xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%=
+        render 'shared/pages/page_title',
+        { title: 'Envios', description: "Lista de envios registrados para el viaje: #{@trip ? @trip.date_readable : '--'}" }
+      %>
+    </div>
+
+    <section class="flex items-center justify-end">
+      <%= button_to 'Añadir envio', shipments_path, method: :post, class: "btn-white" %>
+    </section>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">No. de envio</th>
+                <th scope="col" class="table-title">Estatus</th>
+                <th scope="col" class="table-title">Fecha de registro</th>
+                <th scope="col" class="table-title">Cliente</th>
+                <th scope="col" class="table-title">Destino</th>
+                <th scope="col" class="table-title">Creado por</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @shipments.each do |shipment| %>
+                <tr
+                  class="table-row-link"
+                  onclick="window.location='<%= shipment_path(shipment) %>'"
+                >
+                  <td class="table-text">
+                    <%= shipment.shipment_number_readable %>
+                  </td>
+                  <td class="table-text">
+                    <div>
+                      <span class="<%= shipment_status_style(shipment.status) %>">
+                        <%= shipment.status_readable %>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.registered_at_readable %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.customer_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.recipient_name %>
+                  </td>
+                  <td class="table-text">
+                    <%= shipment.user_name %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

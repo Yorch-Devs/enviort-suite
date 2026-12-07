@@ -1,0 +1,81 @@
+<section id="customer-section" class="section-container w-full border-l-4 border-blue-500 gap-5" data-controller="shipment-accordion">
+  <div class="flex items-center justify-between w-full">
+    <section class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+        <i class="fa-regular fa-user text-blue-600"></i>
+      </div>
+
+      <div class="flex flex-col">
+        <span class="font-semibold text-sm">Cliente</span>
+        <span class="text-xs text-gray-400">Persona que realiza el envio</span>
+      </div>
+    </section>
+
+    <section class="flex items-center gap-2">
+      <% if shipment.customer %>
+        <span class="text-green-500 text-xs px-3 py-1 rounded-full bg-green-100 font-semibold">Completo</span>
+      <% else %>
+        <span class="text-gray-500 text-xs px-3 py-1 rounded-full bg-gray-100 font-semibold">Pendiente</span>
+      <% end %>
+
+      <% if shipment.not_saved? %>
+        <div id="customer-angle-up" data-action="click->shipment-accordion#toggleCustomerInfo" class="cursor-pointer">
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div id="customer-angle-down" data-action="click->shipment-accordion#toggleCustomerInfo" class="cursor-pointer hidden">
+          <i class="fa-solid fa-angle-up"></i>
+        </div>
+      <% end %>
+    </section>
+  </div>
+
+  <% if shipment.customer %>
+    <div class="flex items-start justify-between w-full bg-slate-50 px-2 py-4 border border-slate-200 rounded-xl gap-2">
+      <section class="flex w-full gap-2">
+        <div class="uppercase text-xs sm:text-sm w-10 h-10 p-2 rounded-full bg-white border border-slate-200 flex items-center justify-center font-semibold">
+          <%= shipment.customer_name[0, 2] %>
+        </div>
+
+        <div class="flex flex-col text-xs sm:text-sm">
+          <h2 class="font-semibold"><%= shipment.customer_name %></h2>
+          <span class="text-gray-400">Tel. <%= shipment.customer_phone %> </span>
+          <% if shipment.customer_notes.present? %>
+            <span class="text-gray-400 text-xs">Notas: <%= shipment.customer_notes %> </span>
+          <% end %>
+        </div>
+      </section>
+
+      <% if shipment.not_saved? %>
+        <section>
+          <%= link_to customer_edit_shipment_path(shipment, customer_id: shipment.customer.id), data: { turbo_frame: 'customer-frame' }  do %>
+            <span class="app-link">Editar</span>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div id="customer-info" class="hidden flex flex-col gap-2">
+    <% if shipment.not_saved? %>
+      <section class="flex flex-col sm:flex-row sm:items-center justify-end gap-2">
+        <div data-controller="shipment" class="flex w-full justify-end sm:w-auto gap-2">
+          <button data-action="click->shipment#searchCustomer" class="btn-secondary text-xs">
+            Buscar
+          </button>
+          <button data-action="click->shipment#createCustomer" class="btn-primary text-xs">
+            Crear cliente
+          </button>
+        </div>
+      </section>
+
+      <div id="customer-new-section" class="hidden">
+        <%= render 'shipments/forms/customer', { add_customer_form: } %>
+      </div>
+
+      <div id="customer-search-section" class="hidden">
+        <%= render 'shipments/forms/customer_search', { search_customer_form: } %>
+        <%= render 'shipments/customers/search_results', { customers: [] } %>
+      </div>
+    <% end %>
+  </div>
+</section>

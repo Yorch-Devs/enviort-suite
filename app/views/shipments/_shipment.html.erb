@@ -1,0 +1,23 @@
+<section class="flex w-full">
+  <div id="<%= dom_id shipment %>" class="flex flex-col w-full gap-3">
+    <div class="flex items-center gap-2 text-sm font-light">
+      <strong class="font-medium">Trip:</strong>
+      <%= shipment.trip_readable %>
+    </div>
+
+    <div class="flex items-center gap-2 text-sm font-light">
+      <strong class="font-medium">Cliente:</strong>
+      <%= shipment.customer_name %>
+    </div>
+
+    <div class="flex items-center gap-2 text-sm font-light">
+      <strong class="font-medium">Destino:</strong>
+      <%= shipment.recipient_name %>
+    </div>
+
+    <div class="flex items-center gap-2 text-sm font-light">
+      <strong class="font-medium">Shipment number:</strong>
+      <%= shipment.shipment_number %>
+    </div>
+  </div>
+</section>

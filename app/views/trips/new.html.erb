@@ -1,0 +1,9 @@
+<%= render 'shared/pages/markup', { nav_title: 'Nuevo viaje' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: trips_path, title: 'Nuevo viaje' } %>
+    <%= render 'shared/pages/page_title', { title: 'Nuevo viaje', description: 'Agrega la fecha de tu nueva viaje' } %>
+    <section class="section-container">
+      <%= render "form", trip: @trip %>
+    </section>
+  </section>
+<% end %>

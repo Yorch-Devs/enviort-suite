@@ -1,0 +1,9 @@
+<%= render 'shared/pages/markup', { nav_title: 'Nuevo producto' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: products_path, title: 'Nuevo producto' } %>
+    <%= render 'shared/pages/page_title', { title: 'Nuevo producto', description: 'Ingresa el nombre y precio del nuevo producto' } %>
+    <section class="section-container">
+      <%= render "form", product: @product %>
+    </section>
+  </section>
+<% end %>

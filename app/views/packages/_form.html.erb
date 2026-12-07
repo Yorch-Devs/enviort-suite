@@ -1,0 +1,73 @@
+<%= form_with(model:, url:, method:, class: "flex flex-col w-full gap-2 bg-slate-50 border border-dashed border-slate-200 px-2 sm:px-4 py-4 rounded-xl", id: 'package-form', data: { controller: 'package-form' }) do |form| %>
+  <section class="flex flex-col sm:flex-row gap-2">
+    <div class="flex flex-col w-full">
+      <%= form.label :product_id, 'Producto:', class: 'label-style required' %>
+      <%= form.select(
+            :product_id,
+            options_for_select(
+              Product.order(:name).map { |p| [p.name, p.id, { data: { price: p.price } }] },
+              model.product_id
+            ),
+            { include_blank: true },
+            { class: 'input-style', data: { action: 'change->package-form#fillPrice' } }
+          )
+      %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :product_id } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :price, 'Precio (USD):', class: 'label-style required' %>
+      <%= form.number_field :price, step: :any, class: 'input-style', placeholder: '0.0', data: { package_form_target: 'priceInput' } %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :price } %>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <%= form.label :package_insurance_plan_id, 'Seguro (opcional):', class: 'label-style' %>
+      <%= form.select(
+            :package_insurance_plan_id,
+            options_for_select(package_insurance_plan_select_options, model.package_insurance_plan_id),
+            { include_blank: 'Sin seguro' },
+            { class: 'input-style' }
+          )
+      %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :package_insurance_plan_id } %>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <div>
+      <%= form.label :declaration, 'Declaración:', class: 'label-style' %>
+      <%= form.text_field :declaration, class: 'input-style', placeholder: 'Declaración' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :declaration } %>
+    </div>
+
+    <div>
+      <%= form.label :public_notes, 'Notas:', class: 'label-style' %>
+      <%= form.text_field :public_notes, class: 'input-style', placeholder: 'Notas' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :public_notes } %>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <div>
+      <%= form.label :weight_lb, 'Peso (lb):', class: 'label-style' %>
+      <%= form.number_field :weight_lb, step: :any, class: 'input-style', placeholder: '0.0' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :weight_lb } %>
+    </div>
+
+    <div>
+      <%= form.label :overweight_fee, 'Cargo por sobrepeso (USD):', class: 'label-style' %>
+      <%= form.number_field :overweight_fee, step: :any, class: 'input-style', placeholder: '0.0' %>
+      <%= render 'shared/forms/error_field', { object: model, attribute: :overweight_fee } %>
+    </div>
+  </section>
+
+  <div class="flex items-center gap-2 mt-2">
+    <%= form.check_box :apply_zone_fee, class: 'size-4 rounded border-gray-300' %>
+    <%= form.label :apply_zone_fee, "Aplicar cargo extra por zona (#{currency_readable(tenant_system.zone_fee)})", class: 'label-style' %>
+  </div>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: "btn-success text-xs" %>
+  </div>
+<% end %>

@@ -1,0 +1,46 @@
+<div id="customer-search-results">
+  <% if customers.present? %>
+    <div class="inline-block w-full align-middle">
+      <table class="relative w-full divide-y divide-blue-400">
+        <thead>
+          <tr>
+            <th scope="col" class="table-title">Nombre</th>
+            <th scope="col" class="table-title">Teléfono</th>
+            <th scope="col" class="table-title">Notas</th>
+            <th scope="col" class="table-title"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% customers.each do |customer| %>
+            <tr class="table-row">
+              <td class="table-text">
+                <div>
+                  <%=
+                    button_to customer_shipment_path(@shipment),
+                    params: { shipments_forms_add_customer: { customer_id: customer.id } },
+                    method: :patch,
+                    class: 'app-link text-xs underline text-blue-500 hover:text-blue-700' do %>
+                    <%= customer.name %>
+                  <% end %>
+                </div>
+              </td>
+              <td class="table-text text-blue-600">
+                <%= customer.phone %>
+              </td>
+              <td class="table-text text-blue-600">
+                <%= customer.notes %>
+              </td>
+              <td class="table-text text-blue-600">
+                <div>
+                  <%= link_to customer_edit_shipment_path(@shipment, customer_id: customer.id), data: { turbo_frame: 'customer-frame' }  do %>
+                    <span>Editar</span>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

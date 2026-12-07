@@ -1,0 +1,31 @@
+<%= render 'shared/pages/markup', { nav_title: 'Productos' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Productos', description: 'Lista de productos registrados en la plataforma' } %>
+    </div>
+    <section class="flex justify-end items-center">
+      <%= link_to 'Añadir producto', new_product_path, class: "btn-white" %>
+    </section>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Nombre</th>
+                <th scope="col" class="table-title">Precio (USD)</th>
+                <th scope="col" class="table-title"></th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @products.each do |product| %>
+                <%= render 'product', { product: } %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

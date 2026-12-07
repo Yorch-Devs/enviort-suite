@@ -1,0 +1,61 @@
+<%= render 'shared/pages/markup', { nav_title: 'Guias registradas' } do %>
+  <section class="mx-auto w-full max-w-5xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: shipping_labels_path, title: 'Guias registradas' } %>
+    <%= render 'shared/pages/page_title', { title: 'Guias registradas', description: 'Selecciona el paquete al cual quieras agregar/actualizar la guia de rastreo.' } %>
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">No. envio:</th>
+                <th scope="col" class="table-title">Nombre:</th>
+                <th scope="col" class="table-title">Paqueteria</th>
+                <th scope="col" class="table-title">No. de guia</th>
+                <th scope="col" class="table-title">Guia PDF</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @packages.each do |package| %>
+                <tr class="table-row-link">
+                  <td
+                    onclick="window.location='<%= attach_shipping_labels_path(trip_id: @trip.id, package_id: package.id) %>'"
+                    class="table-text"
+                  >
+                    <%= package.shipment.shipment_number %>
+                  </td>
+                  <td
+                    onclick="window.location='<%= attach_shipping_labels_path(trip_id: @trip.id, package_id: package.id) %>'"
+                    class="table-text"
+                  >
+                    <%= package.name %>
+                  </td>
+                  <td
+                    onclick="window.location='<%= attach_shipping_labels_path(trip_id: @trip.id, package_id: package.id) %>'"
+                    class="table-text"
+                  >
+                    <%= package.carrier %>
+                  </td>
+                  <td
+                    onclick="window.location='<%= attach_shipping_labels_path(trip_id: @trip.id, package_id: package.id) %>'"
+                    class="table-text"
+                  >
+                    <%= package.tracking_number %>
+                  </td>
+                  <td class="table-text">
+                    <div>
+                      <%= link_to url_for(package.shipping_label), target: "_blank" do %>
+                        <span class="app-link">Abrir archivo</span>
+                      <% end if package.shipping_label.attached? %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>
+

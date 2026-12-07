@@ -1,0 +1,13 @@
+<%= turbo_frame_tag 'expense-frame' do %>
+  <%= render 'shared/modals/index', { title: 'Editar gasto', description: 'Ingresa el concepto y monto a actualizar' } do %>
+    <%=
+      render 'expenses/form',
+      {
+        model: @update_expense_form,
+        url: trip_expense_path(@trip, @expense),
+        method: :patch,
+        id: 'expense-form',
+      }
+      %>
+  <% end %>
+<% end %>

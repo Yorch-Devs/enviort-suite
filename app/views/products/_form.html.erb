@@ -1,0 +1,19 @@
+<%= form_with(model: product, class: "flex flex-col w-full gap-2") do |form| %>
+  <section class="flex flex-col sm:flex-row sm:items-start gap-2">
+    <div class="w-full">
+      <%= form.label :name, 'Nombre:', class: 'label-style required' %>
+      <%= form.text_field :name, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: product, attribute: :name } %>
+    </div>
+
+    <div class="w-full">
+      <%= form.label :price, 'Precio (USD):', class: 'label-style required' %>
+      <%= form.text_field :price, class: 'input-style' %>
+      <%= render 'shared/forms/error_field', { object: product, attribute: :price } %>
+    </div>
+  </section>
+
+  <div class="flex items-center justify-end">
+    <%= form.submit 'Guardar', class: 'btn-success' %>
+  </div>
+<% end %>

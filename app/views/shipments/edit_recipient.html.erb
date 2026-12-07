@@ -1,0 +1,7 @@
+<%= turbo_frame_tag 'recipient-frame' do %>
+  <section class="w-full flex flex-col h-full">
+    <%= render 'shared/modals/index', { title: 'Editar destino', description: 'Ingresa la nueva información del destino' } do %>
+      <%= render 'shipments/forms/edit_recipient', { update_recipient_form: @update_recipient_form } %>
+    <% end %>
+  </section>
+<% end %>

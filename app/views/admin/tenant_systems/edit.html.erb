@@ -1,0 +1,31 @@
+<%= render 'shared/pages/markup', { nav_title: 'Editar ajustes generales' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: admin_tenant_system_path(@tenant_system), title: 'Editar ajustes generales' } %>
+    <%= render 'shared/pages/page_title', { title: 'Editar ajustes generales', description: 'Configura los ajustes generales del sistema.' } %>
+
+    <section class="section-container">
+      <%= form_with(model: @tenant_system, url: admin_tenant_system_path(@tenant_system), method: :patch, class: 'flex flex-col gap-2') do |form| %>
+        <% if current_user.system? %>
+          <div>
+            <%= form.label :status, 'Estatus:', class: 'label-style' %>
+            <%= form.select :status, tenant_system_status_options, {}, class: 'input-style' %>
+            <span class="text-xs text-gray-400 mt-1">
+              Activo y Pago pendiente permiten usar el sistema. Suspendido bloquea el acceso.
+            </span>
+            <%= render 'shared/forms/error_field', { object: @tenant_system, attribute: :status } %>
+          </div>
+        <% end %>
+
+        <div>
+          <%= form.label :zone_fee, 'Cargo adicional por zona:', class: 'label-style' %>
+          <%= form.number_field :zone_fee, class: 'input-style' %>
+          <%= render 'shared/forms/error_field', { object: @tenant_system, attribute: :zone_fee } %>
+        </div>
+
+        <div class="flex items-center justify-end mt-2">
+          <%= form.submit 'Guardar', class: 'btn-success' %>
+        </div>
+      <% end %>
+    </section>
+  </section>
+<% end %>

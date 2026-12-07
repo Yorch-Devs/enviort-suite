@@ -1,0 +1,27 @@
+<section class="flex w-full items-center justify-between border border-emerald-500 bg-emerald-50 rounded-xl p-2 gap-2">
+  <div class="flex gap-2 items-center">
+    <div class="text-sm w-10 h-10 px-4 rounded-full bg-white border border-emerald-200 flex items-center justify-center font-semibold">
+      <i class="fa-solid fa-dollar-sign text-emerald-500"></i>
+    </div>
+
+    <div class="flex flex-col w-full">
+      <div class="text-sm font-semibold"><%= currency_readable(payment.amount) %></div>
+      <div class="text-xs uppercase text-emerald-500">
+        <%= payment.method_readable %>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <% if payment.shipment.not_saved? %>
+      <%=
+          button_to shipment_payment_path(payment.shipment, payment),
+          method: :delete,
+          id: "delete-payment-#{payment.id}",
+          class: 'text-red-500 duration-300 hover:text-red-700 text-xs',
+          form: { data: { turbo_confirm: 'Estas seguro de eliminar este pago?' } } do %>
+        Eliminar
+      <% end %>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<%= render 'shared/pages/markup', { nav_title: 'Editar producto' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <%= render 'shared/pages/breadcumb', { path: products_path, title: 'Editar producto' } %>
+    <%= render 'shared/pages/page_title', { title: 'Editar producto', description: 'Ingresa la nueva información del producto' } %>
+    <section class="section-container">
+      <%= render "form", product: @product %>
+    </section>
+  </section>
+<% end %>

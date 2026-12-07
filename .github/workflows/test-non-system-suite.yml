@@ -1,0 +1,40 @@
+on:
+  workflow_call:
+
+jobs:
+  test:
+    name: Test Non System Suite Workflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v3.1.0
+
+      # - name: Set additional variables
+      #   id: variables
+      #   uses: icalia-actions/common-variables@v0.0.3
+
+      # - name: Set up Docker Buildx
+      #   id: buildx
+      #   uses: docker/setup-buildx-action@v2.2.1
+
+      # - name: Build Test Image
+      #   uses: docker/build-push-action@v3.2.0
+      #   with:
+      #     load: true
+      #     target: testing
+      #     platforms: linux/amd64
+      #     builder: ${{ steps.buildx.outputs.name }}
+      #     build-args: |
+      #       DEVELOPER_UID=${{ steps.variables.outputs.runner-uid }}
+      #       DEVELOPER_USERNAME=${{ steps.variables.outputs.runner-user }}
+      #     tags: |
+      #       yorch-devs-staging/shippilot:testing-${{ steps.variables.outputs.git-dasherized-branch }}
+      #     cache-from: type=gha
+      #     cache-to: type=gha,mode=max
+
+      # - name: Run tests
+      #   env:
+      #     UID: ${{ steps.variables.outputs.runner-uid }}
+      #     USER: ${{ steps.variables.outputs.runner-user }}
+      #     TESTING_IMAGE_TAG: ":testing-${{ steps.variables.outputs.git-dasherized-branch }}"
+      #   run: docker compose run --rm tests rspec --exclude-pattern "spec/system/**/*_spec.rb"

@@ -1,0 +1,44 @@
+<%= render 'shared/pages/markup', { nav_title: 'Clientes' } do %>
+  <section class="mx-auto w-full max-w-3xl flex flex-col gap-5">
+    <div class="mt-5">
+      <%= render 'shared/pages/page_title', { title: 'Clientes', description: 'Lista de clientes registrados en la plataforma' } %>
+    </div>
+    <div class="flex justify-end items-center">
+      <%= link_to 'Añadir cliente', new_customer_path, class: "btn-white" %>
+    </div>
+
+    <div class="section-container">
+      <section class="overflow-x-auto">
+        <div class="inline-block w-full align-middle">
+          <table class="relative w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                <th scope="col" class="table-title">Nombre</th>
+                <th scope="col" class="table-title">Lada</th>
+                <th scope="col" class="table-title">Teléfono</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <% @customers.each do |customer| %>
+                <tr
+                  onclick="window.location='<%= customer_path(customer) %>'"
+                  class="table-row-link "
+                >
+                  <td class="table-text">
+                    <%= truncate(customer.name, length: 30) %>
+                  </td>
+                  <td class="table-text">
+                    +<%= customer.phone_code %>
+                  </td>
+                  <td class="table-text">
+                    <%= customer.phone %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+<% end %>

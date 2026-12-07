@@ -1,0 +1,98 @@
+<section class="flex flex-col mx-auto w-full max-w-sm mt-5 mb-20 px-2">
+  <div class="flex w-full items-start gap-2">
+    <%= image_tag 'logo-memphis.png', alt: 'paqueteria-martinez-memphis', width: '1000', height: '1000', class: 'w-14' %>
+    <div class="font-semibold text-xl text-blue-500">
+      Paqueteria Martinez <br> Memphis
+    </div>
+  </div>
+
+  <div class="flex flex-col w-full gap-5 mt-5">
+    <header class="flex flex-col w-full">
+      <h2 class="text-xl font-semibold">Rastrea de tu envío</h2>
+    </header>
+
+    <section class="section-container gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="<%= shipment_status_style(@shipment.status) %>">
+          <%= @shipment.status_readable %>
+        </span>
+        <span class="bg-indigo-700 text-xs text-white rounded-full px-3 py-1">
+          Envío M<%= @shipment.shipment_number_readable %>
+        </span>
+      </div>
+      <div>
+        <span class="font-semibold">
+          Hola <span class="font-semibold"><%= @shipment.recipient_name %></span> 👋
+        </span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class="text-gray-400 font-light text-sm">Viaje:</span>
+        <span class="text-indigo-600 text-sm font-semibold"><%= @shipment.trip_readable %></span>
+      </div>
+      <div class="w-full flex">
+        <%= link_to receipt_public_shipment_path(@shipment), target: '_blank', class: 'w-full flex' do %>
+          <span class="bg-indigo-100 text-indigo-600 text-sm font-semibold px-4 py-2 rounded-full w-full flex items-center gap-2 text-center justify-center">
+            <i class="fa-solid fa-print"></i>
+            Imprimir recibo
+          </span>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="flex flex-col w-full gap-2">
+      <h2 class="font-semibold text-gray-800 px-1">
+        Paquetes (<%= @shipment.packages.count %>)
+      </h2>
+
+      <% @shipment.packages.each do |package| %>
+        <section class="section-container gap-2">
+
+
+          <div class="flex items-center w-full gap-1">
+            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-box text-blue-700 text-lg"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-xl">
+                <%= package.name %> <br>
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500 px-2">Guia: <%= package.tracking_number %></p>
+            <p class="text-sm text-gray-500 px-2">Transporte: <%= package.carrier %></p>
+            <p class="text-sm text-gray-500 px-2">Precio: <%= currency_readable(package.total_price) %></p>
+            <p class="text-sm text-gray-500 px-2">Declaración: <%= package.declaration_readable %></p>
+          </div>
+
+          <div class="flex items-center justify-end w-full">
+            <span class="<%= package_status_style(package.status) %> px-4 py-1.5 text-sm rounded-full font-semibold">
+              <%= package.readable_status %>
+            </span>
+          </div>
+        </section>
+      <% end %>
+    </section>
+
+    <section class="flex flex-col gap-5 mt-5">
+      <a
+        href="https://wa.me/19014893852"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-success justify-center text-lg bg-emerald-500 hover:bg-emerald-700 rounded-full font-semibold py-2"
+      >
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        Contactar por WhatsApp
+      </a>
+
+      <a
+        href="tel:+19014893852"
+        class="btn-primary justify-center text-lg bg-indigo-700 hover:bg-indigo-800 border border-gray-400 rounded-full font-semibold py-2"
+      >
+        <i class="fa-solid fa-phone text-xl"></i>
+        Llamar a la paqueteria
+      </a>
+    </section>
+  </div>
+</section>
