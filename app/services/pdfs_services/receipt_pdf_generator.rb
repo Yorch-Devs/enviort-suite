@@ -2,7 +2,7 @@ module PdfsServices
   class ReceiptPdfGenerator
     HEADER_BG     = 'F3F4F6'
     BORDER_COLOR  = 'E5E7EB'
-    LOGO_PATH     = Rails.root.join('app/assets/images/logo-memphis.png')
+    LOGO_PATH     = Rails.root.join('app/assets/images/enviort-logo-square.png')
     FONT_PDF      = 'Helvetica'
     PAGE_SIZE     = 'A4'
     MARGIN        = 40

@@ -9,9 +9,9 @@ module ApplicationHelper
 
   def sidebar_link(path)
     if current_page?(path)
-      'rounded px-1 py-2 flex gap-2 items-center text-xs duration-300 w-full bg-blue-800 text-white'
+      'rounded px-1 py-2 flex gap-2 items-center text-xs duration-300 w-full bg-gray-800 text-white'
     else
-      'rounded px-1 py-2 flex gap-2 items-center text-xs duration-300 w-full text-gray-200 hover:bg-blue-800 hover:text-white'
+      'rounded px-1 py-2 flex gap-2 items-center text-xs duration-300 w-full text-gray-200 hover:bg-gray-800 hover:text-white'
     end
   end
 
